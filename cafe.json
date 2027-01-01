@@ -1,0 +1,1969 @@
+{
+  "cafe_name": "Rumah Kopi 38",
+  "address": "No. 6, Jalan Seharum 5, Taman Bukit Dahlia, 81700 Pasir Gudang, Johor",
+  "currency": "RM",
+  "prototype": true,
+  "tables": [
+    {
+      "id": "T01",
+      "label": "Table 01",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 257,
+      "y": 166,
+      "shape": "round"
+    },
+    {
+      "id": "T02",
+      "label": "Table 02",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 352,
+      "y": 166,
+      "shape": "round"
+    },
+    {
+      "id": "T03",
+      "label": "Table 03",
+      "zone": "Indoor",
+      "capacity": 6,
+      "x": 233,
+      "y": 224,
+      "shape": "joined"
+    },
+    {
+      "id": "T04",
+      "label": "Table 04",
+      "zone": "Indoor",
+      "capacity": 4,
+      "x": 352,
+      "y": 222,
+      "shape": "sofa"
+    },
+    {
+      "id": "T05",
+      "label": "Table 05",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 194,
+      "y": 282,
+      "shape": "round"
+    },
+    {
+      "id": "T06",
+      "label": "Table 06",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 270,
+      "y": 282,
+      "shape": "round"
+    },
+    {
+      "id": "T07",
+      "label": "Table 07",
+      "zone": "Indoor",
+      "capacity": 4,
+      "x": 352,
+      "y": 290,
+      "shape": "sofa"
+    },
+    {
+      "id": "T08",
+      "label": "Table 08",
+      "zone": "Indoor",
+      "capacity": 6,
+      "x": 264,
+      "y": 331,
+      "shape": "long"
+    },
+    {
+      "id": "T09",
+      "label": "Table 09",
+      "zone": "Indoor",
+      "capacity": 3,
+      "x": 302,
+      "y": 390,
+      "shape": "bar"
+    },
+    {
+      "id": "T10",
+      "label": "Table 10",
+      "zone": "Indoor",
+      "capacity": 3,
+      "x": 302,
+      "y": 444,
+      "shape": "bar"
+    },
+    {
+      "id": "T11",
+      "label": "Table 11",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 48,
+      "y": 519,
+      "shape": "round"
+    },
+    {
+      "id": "T12",
+      "label": "Table 12",
+      "zone": "Indoor",
+      "capacity": 2,
+      "x": 120,
+      "y": 519,
+      "shape": "round"
+    },
+    {
+      "id": "T13",
+      "label": "Table 13",
+      "zone": "Indoor",
+      "capacity": 1,
+      "x": 192,
+      "y": 519,
+      "shape": "round"
+    },
+    {
+      "id": "T14",
+      "label": "Table 14",
+      "zone": "Outdoor",
+      "capacity": 4,
+      "x": 235,
+      "y": 619,
+      "shape": "square"
+    },
+    {
+      "id": "T15",
+      "label": "Table 15",
+      "zone": "Outdoor",
+      "capacity": 4,
+      "x": 343,
+      "y": 619,
+      "shape": "square"
+    },
+    {
+      "id": "T16",
+      "label": "Table 16",
+      "zone": "Outdoor",
+      "capacity": 4,
+      "x": 235,
+      "y": 681,
+      "shape": "square"
+    },
+    {
+      "id": "T17",
+      "label": "Table 17",
+      "zone": "Outdoor",
+      "capacity": 4,
+      "x": 343,
+      "y": 681,
+      "shape": "square"
+    }
+  ],
+  "menu": [
+    {
+      "id": "V2001",
+      "name": "Buttercream Latte · Cold",
+      "product": "Buttercream Latte",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Creamy, buttery and velvety with a soft sweet finish.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2002",
+      "name": "Buttercream Latte · Hot",
+      "product": "Buttercream Latte",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Creamy, buttery and velvety with a soft sweet finish.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2003",
+      "name": "Cloudy Dalgona · Cold",
+      "product": "Cloudy Dalgona",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Whipped cream, bold espresso and sweet Korean dalgona.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2004",
+      "name": "Sarawak Latte · Cold",
+      "product": "Sarawak Latte",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Palm sugar notes and bold espresso.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2005",
+      "name": "Sarawak Latte · Hot",
+      "product": "Sarawak Latte",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Palm sugar notes and bold espresso.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2006",
+      "name": "Buttercream Chocolate · Cold",
+      "product": "Buttercream Chocolate",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Smooth chocolate with fluffy buttercream.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2007",
+      "name": "Buttercream Chocolate · Hot",
+      "product": "Buttercream Chocolate",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Smooth chocolate with fluffy buttercream.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2008",
+      "name": "Buttercream Matcha · Cold",
+      "product": "Buttercream Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Rich matcha with creamy dessert-like buttercream.",
+      "price_cents": 1600
+    },
+    {
+      "id": "V2009",
+      "name": "Buttercream Matcha · Hot",
+      "product": "Buttercream Matcha",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Rich matcha with creamy dessert-like buttercream.",
+      "price_cents": 1600
+    },
+    {
+      "id": "V2010",
+      "name": "Borneo Matcha · Cold",
+      "product": "Borneo Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Matcha latte sweetened with gula apong.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2011",
+      "name": "Borneo Matcha · Hot",
+      "product": "Borneo Matcha",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "House Signatures",
+      "reference_page": 1,
+      "description": "Matcha latte sweetened with gula apong.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2012",
+      "name": "Butter Brew · Cold",
+      "product": "Butter Brew",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Butterscotch and creamy milk with smooth butterfoam.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2013",
+      "name": "Summer Rock · Cold",
+      "product": "Summer Rock",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Bright sparkling mocktail with a summer twist.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2014",
+      "name": "Fruity Soda · Strawberry",
+      "product": "Fruity Soda",
+      "variant": "Strawberry",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Sparkling cold refresher. Ask staff about other available flavours.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2015",
+      "name": "Fruity Soda · Mango",
+      "product": "Fruity Soda",
+      "variant": "Mango",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Sparkling cold refresher. Ask staff about other available flavours.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2016",
+      "name": "Fruity Soda · Other available flavour (specify in note)",
+      "product": "Fruity Soda",
+      "variant": "Other available flavour (specify in note)",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Sparkling cold refresher. Ask staff about other available flavours.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2017",
+      "name": "Eden Garden Tea · Cold",
+      "product": "Eden Garden Tea",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Black tea with juicy apple and floral fragrance.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2018",
+      "name": "Lemon Tea · Cold",
+      "product": "Lemon Tea",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Refresher",
+      "reference_page": 2,
+      "description": "Refreshing tea with a lemon twist.",
+      "price_cents": 800
+    },
+    {
+      "id": "V2019",
+      "name": "Fruity Americano Apple · Cold",
+      "product": "Fruity Americano Apple",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Bright apple flavour and a smooth coffee kick.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2020",
+      "name": "Fruity Americano Apple · With soda",
+      "product": "Fruity Americano Apple",
+      "variant": "With soda",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Bright apple flavour and a smooth coffee kick.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2021",
+      "name": "Fruity Americano Peach · Cold",
+      "product": "Fruity Americano Peach",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Americano infused with peach sweetness.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2022",
+      "name": "Fruity Americano Peach · With soda",
+      "product": "Fruity Americano Peach",
+      "variant": "With soda",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Americano infused with peach sweetness.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2023",
+      "name": "Fruity Americano Mango · Cold",
+      "product": "Fruity Americano Mango",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Sweet mango balanced with bold coffee notes.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2024",
+      "name": "Fruity Americano Mango · With soda",
+      "product": "Fruity Americano Mango",
+      "variant": "With soda",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Sweet mango balanced with bold coffee notes.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2025",
+      "name": "Skyfall Coffee · Cold",
+      "product": "Skyfall Coffee",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Yuzu citrus, bold coffee and sparkling soda.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2026",
+      "name": "Champion · Cold",
+      "product": "Champion",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Sweet cream cloud over sparkling espresso.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2027",
+      "name": "Champion · Hot",
+      "product": "Champion",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Black Bloom",
+      "reference_page": 3,
+      "description": "Sweet cream cloud over sparkling espresso.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2028",
+      "name": "Americano · Cold",
+      "product": "Americano",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 700
+    },
+    {
+      "id": "V2029",
+      "name": "Americano · Hot",
+      "product": "Americano",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 700
+    },
+    {
+      "id": "V2030",
+      "name": "Caffe Latte · Cold",
+      "product": "Caffe Latte",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2031",
+      "name": "Caffe Latte · Hot",
+      "product": "Caffe Latte",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2032",
+      "name": "Cappuccino · Hot",
+      "product": "Cappuccino",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1100
+    },
+    {
+      "id": "V2033",
+      "name": "Mocha · Cold",
+      "product": "Mocha",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2034",
+      "name": "Mocha · Hot",
+      "product": "Mocha",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2035",
+      "name": "Double Choc Mocha · Cold",
+      "product": "Double Choc Mocha",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2036",
+      "name": "Double Choc Mocha · Hot",
+      "product": "Double Choc Mocha",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2037",
+      "name": "Dolce · Cold",
+      "product": "Dolce",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2038",
+      "name": "Dolce · Hot",
+      "product": "Dolce",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2039",
+      "name": "Double Caramel · Cold",
+      "product": "Double Caramel",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2040",
+      "name": "Double Caramel · Hot",
+      "product": "Double Caramel",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2041",
+      "name": "P.G.M · Cold",
+      "product": "P.G.M",
+      "variant": "Cold",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2042",
+      "name": "P.G.M · Hot",
+      "product": "P.G.M",
+      "variant": "Hot",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Espresso-based café favourite.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2043",
+      "name": "Flavoured Latte · Cold / Butterscotch",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Butterscotch",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2044",
+      "name": "Flavoured Latte · Cold / Caramel",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Caramel",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2045",
+      "name": "Flavoured Latte · Cold / French vanilla",
+      "product": "Flavoured Latte",
+      "variant": "Cold / French vanilla",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2046",
+      "name": "Flavoured Latte · Cold / Hazelnut",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Hazelnut",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2047",
+      "name": "Flavoured Latte · Cold / Macadamia",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Macadamia",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2048",
+      "name": "Flavoured Latte · Cold / Pandan",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Pandan",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2049",
+      "name": "Flavoured Latte · Cold / Roasted hazelnut",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Roasted hazelnut",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2050",
+      "name": "Flavoured Latte · Cold / Rose",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Rose",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2051",
+      "name": "Flavoured Latte · Cold / Salted caramel",
+      "product": "Flavoured Latte",
+      "variant": "Cold / Salted caramel",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2052",
+      "name": "Flavoured Latte · Hot / Butterscotch",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Butterscotch",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2053",
+      "name": "Flavoured Latte · Hot / Caramel",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Caramel",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2054",
+      "name": "Flavoured Latte · Hot / French vanilla",
+      "product": "Flavoured Latte",
+      "variant": "Hot / French vanilla",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2055",
+      "name": "Flavoured Latte · Hot / Hazelnut",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Hazelnut",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2056",
+      "name": "Flavoured Latte · Hot / Macadamia",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Macadamia",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2057",
+      "name": "Flavoured Latte · Hot / Pandan",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Pandan",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2058",
+      "name": "Flavoured Latte · Hot / Roasted hazelnut",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Roasted hazelnut",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2059",
+      "name": "Flavoured Latte · Hot / Rose",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Rose",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2060",
+      "name": "Flavoured Latte · Hot / Salted caramel",
+      "product": "Flavoured Latte",
+      "variant": "Hot / Salted caramel",
+      "category": "Coffee",
+      "section": "The Daily Grind",
+      "reference_page": 4,
+      "description": "Create your blend.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2061",
+      "name": "Extra Shot · Single",
+      "product": "Extra Shot",
+      "variant": "Single",
+      "category": "Add-on",
+      "section": "Add-ons",
+      "reference_page": 4,
+      "description": "Add to a drink; note which drink at checkout.",
+      "price_cents": 500
+    },
+    {
+      "id": "V2062",
+      "name": "Extra Shot · Double",
+      "product": "Extra Shot",
+      "variant": "Double",
+      "category": "Add-on",
+      "section": "Add-ons",
+      "reference_page": 4,
+      "description": "Add to a drink; note which drink at checkout.",
+      "price_cents": 500
+    },
+    {
+      "id": "V2063",
+      "name": "Extra Shot RK38 Blend",
+      "product": "Extra Shot RK38 Blend",
+      "variant": "",
+      "category": "Add-on",
+      "section": "Add-ons",
+      "reference_page": 4,
+      "description": "Add to a drink; note which drink at checkout.",
+      "price_cents": 700
+    },
+    {
+      "id": "V2064",
+      "name": "Matcha Latte · Cold",
+      "product": "Matcha Latte",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Smooth creamy matcha blended with milk.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2065",
+      "name": "Matcha Latte · Hot",
+      "product": "Matcha Latte",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Smooth creamy matcha blended with milk.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2066",
+      "name": "Berry Matcha · Cold",
+      "product": "Berry Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Matcha latte with sweet berry twist.",
+      "price_cents": 1700
+    },
+    {
+      "id": "V2067",
+      "name": "Fuji Matcha · Cold",
+      "product": "Fuji Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Matcha with Fuji apple and peach.",
+      "price_cents": 1800
+    },
+    {
+      "id": "V2068",
+      "name": "Matcha Chocolate · Cold",
+      "product": "Matcha Chocolate",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Velvety matcha with rich chocolate layer.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2069",
+      "name": "Buttercream Pink Matcha · Cold",
+      "product": "Buttercream Pink Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Berry-floral buttercream and velvety matcha.",
+      "price_cents": 1900
+    },
+    {
+      "id": "V2070",
+      "name": "Dirty Matcha · Cold",
+      "product": "Dirty Matcha",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Bold espresso over creamy matcha latte.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2071",
+      "name": "Dirty Matcha · Hot",
+      "product": "Dirty Matcha",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Bold espresso over creamy matcha latte.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2072",
+      "name": "Frappe Matcha · Frappe",
+      "product": "Frappe Matcha",
+      "variant": "Frappe",
+      "category": "Non-coffee",
+      "section": "Matcha Diaries",
+      "reference_page": 5,
+      "description": "Refreshing matcha frappe with soft sweetness.",
+      "price_cents": 1600
+    },
+    {
+      "id": "V2073",
+      "name": "Classic Chocolate · Cold",
+      "product": "Classic Chocolate",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Classic cocoa with a silky creamy texture.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2074",
+      "name": "Classic Chocolate · Hot",
+      "product": "Classic Chocolate",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Classic cocoa with a silky creamy texture.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2075",
+      "name": "Blackforest · Cold",
+      "product": "Blackforest",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Rich chocolate and luscious cherry.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2076",
+      "name": "Blackforest · Hot",
+      "product": "Blackforest",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Rich chocolate and luscious cherry.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2077",
+      "name": "Chocolate Mint · Cold",
+      "product": "Chocolate Mint",
+      "variant": "Cold",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Silky chocolate and refreshing mint.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2078",
+      "name": "Chocolate Mint · Hot",
+      "product": "Chocolate Mint",
+      "variant": "Hot",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Silky chocolate and refreshing mint.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2079",
+      "name": "Frappe Chocolate · Frappe",
+      "product": "Frappe Chocolate",
+      "variant": "Frappe",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Thick, blended chocolate treat.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2080",
+      "name": "Frappe Blackforest · Frappe",
+      "product": "Frappe Blackforest",
+      "variant": "Frappe",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Cocoa frappe with Blackforest flavours.",
+      "price_cents": 1900
+    },
+    {
+      "id": "V2081",
+      "name": "Frappe Chocomint · Frappe",
+      "product": "Frappe Chocomint",
+      "variant": "Frappe",
+      "category": "Non-coffee",
+      "section": "Cocoa Collection",
+      "reference_page": 6,
+      "description": "Chocolate blended with refreshing mint.",
+      "price_cents": 1700
+    },
+    {
+      "id": "V2082",
+      "name": "Croffle · Icing Sugar",
+      "product": "Croffle",
+      "variant": "Icing Sugar",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 600
+    },
+    {
+      "id": "V2083",
+      "name": "Croffle · Caramel",
+      "product": "Croffle",
+      "variant": "Caramel",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 800
+    },
+    {
+      "id": "V2084",
+      "name": "Croffle · Dark Choc",
+      "product": "Croffle",
+      "variant": "Dark Choc",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 800
+    },
+    {
+      "id": "V2085",
+      "name": "Croffle · Bizkoff",
+      "product": "Croffle",
+      "variant": "Bizkoff",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2086",
+      "name": "Croffle · White Choc",
+      "product": "Croffle",
+      "variant": "White Choc",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 900
+    },
+    {
+      "id": "V2087",
+      "name": "Croffle · White Choc & Cookies",
+      "product": "Croffle",
+      "variant": "White Choc & Cookies",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2088",
+      "name": "Croffle · Callebaut Chocolate",
+      "product": "Croffle",
+      "variant": "Callebaut Chocolate",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2089",
+      "name": "Croffle · Ovamaltine",
+      "product": "Croffle",
+      "variant": "Ovamaltine",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2090",
+      "name": "Croffle · Pistachio",
+      "product": "Croffle",
+      "variant": "Pistachio",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Buttery croissant pressed into a crisp golden waffle.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2091",
+      "name": "Panna Cotta Mango",
+      "product": "Panna Cotta Mango",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Creamy dessert with a tropical mango twist.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2092",
+      "name": "Scones",
+      "product": "Scones",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "2 pieces with clotted cream and strawberry jam.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2093",
+      "name": "Cream Puff",
+      "product": "Cream Puff",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Cream-filled pastry.",
+      "price_cents": 550
+    },
+    {
+      "id": "V2094",
+      "name": "Eclair",
+      "product": "Eclair",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Classic pastry.",
+      "price_cents": 700
+    },
+    {
+      "id": "V2095",
+      "name": "Bread Pudding",
+      "product": "Bread Pudding",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Sweet bread pudding.",
+      "price_cents": 1000
+    },
+    {
+      "id": "V2096",
+      "name": "Kek Batik",
+      "product": "Kek Batik",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sugar & Crumbs",
+      "reference_page": 7,
+      "description": "Chocolate biscuit cake.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2097",
+      "name": "Sebastian Cheesecake · Original",
+      "product": "Sebastian Cheesecake",
+      "variant": "Original",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 1400
+    },
+    {
+      "id": "V2098",
+      "name": "Sebastian Cheesecake · Callebaut Chocolate",
+      "product": "Sebastian Cheesecake",
+      "variant": "Callebaut Chocolate",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 2000
+    },
+    {
+      "id": "V2099",
+      "name": "Sebastian Cheesecake · Pistachio",
+      "product": "Sebastian Cheesecake",
+      "variant": "Pistachio",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 1900
+    },
+    {
+      "id": "V2100",
+      "name": "Sebastian Cheesecake · Ovamaltine",
+      "product": "Sebastian Cheesecake",
+      "variant": "Ovamaltine",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 1900
+    },
+    {
+      "id": "V2101",
+      "name": "Sebastian Cheesecake · Bizkoff",
+      "product": "Sebastian Cheesecake",
+      "variant": "Bizkoff",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 1900
+    },
+    {
+      "id": "V2102",
+      "name": "Sebastian Cheesecake · White Choc & Cookies",
+      "product": "Sebastian Cheesecake",
+      "variant": "White Choc & Cookies",
+      "category": "Dessert",
+      "section": "Sebastian Cheesecake",
+      "reference_page": 8,
+      "description": "Choose your topping.",
+      "price_cents": 1700
+    },
+    {
+      "id": "V2103",
+      "name": "Tiramisu Mascarpone",
+      "product": "Tiramisu Mascarpone",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Tiramisu Series",
+      "reference_page": 8,
+      "description": "Sweet dessert from the tiramisu series.",
+      "price_cents": 1800
+    },
+    {
+      "id": "V2104",
+      "name": "Tiramisu Cream Cheese",
+      "product": "Tiramisu Cream Cheese",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Tiramisu Series",
+      "reference_page": 8,
+      "description": "Sweet dessert from the tiramisu series.",
+      "price_cents": 1800
+    },
+    {
+      "id": "V2105",
+      "name": "Tiramisu Mocha",
+      "product": "Tiramisu Mocha",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Tiramisu Series",
+      "reference_page": 8,
+      "description": "Sweet dessert from the tiramisu series.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2106",
+      "name": "Caramel Banana Pudding",
+      "product": "Caramel Banana Pudding",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Tiramisu Series",
+      "reference_page": 8,
+      "description": "Sweet dessert from the tiramisu series.",
+      "price_cents": 1550
+    },
+    {
+      "id": "V2107",
+      "name": "Spaghetti Bolognese",
+      "product": "Spaghetti Bolognese",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 9,
+      "description": "Kids' favourite. Tomato sauce with minced beef, herbs and spices.",
+      "price_cents": 1590
+    },
+    {
+      "id": "V2108",
+      "name": "Fettuccine Formaggio",
+      "product": "Fettuccine Formaggio",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 9,
+      "description": "Kids' favourite. Creamy fettuccine with rich cheesy sauce.",
+      "price_cents": 1890
+    },
+    {
+      "id": "V2109",
+      "name": "Rose Cream Spaghetti",
+      "product": "Rose Cream Spaghetti",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 9,
+      "description": "Creamy rose sauce with a Korean-inspired tteokbokki kick.",
+      "price_cents": 1590
+    },
+    {
+      "id": "V2110",
+      "name": "Milky Tom Yum",
+      "product": "Milky Tom Yum",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 9,
+      "description": "Creamy tom yum spaghetti with tangy, spicy and savoury flavours.",
+      "price_cents": 1590
+    },
+    {
+      "id": "V2111",
+      "name": "Fiery Bolognese",
+      "product": "Fiery Bolognese",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 10,
+      "description": "Beef bolognese sauce with ghost pepper heat.",
+      "price_cents": 1890
+    },
+    {
+      "id": "V2112",
+      "name": "Creamy Tom Yum Pasta",
+      "product": "Creamy Tom Yum Pasta",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 10,
+      "description": "Spaghetti with rich creamy tom yum paste.",
+      "price_cents": 1890
+    },
+    {
+      "id": "V2113",
+      "name": "Creamy Rose Cream",
+      "product": "Creamy Rose Cream",
+      "variant": "",
+      "category": "Food",
+      "section": "Pasta Menu",
+      "reference_page": 10,
+      "description": "Creamy, rosy and delicate pasta.",
+      "price_cents": 1890
+    },
+    {
+      "id": "V2114",
+      "name": "Grilled Chicken Chop · Black pepper sauce",
+      "product": "Grilled Chicken Chop",
+      "variant": "Black pepper sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "20 min"
+    },
+    {
+      "id": "V2115",
+      "name": "Grilled Chicken Chop · Brown sauce",
+      "product": "Grilled Chicken Chop",
+      "variant": "Brown sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "20 min"
+    },
+    {
+      "id": "V2116",
+      "name": "Grilled Chicken Chop · No sauce",
+      "product": "Grilled Chicken Chop",
+      "variant": "No sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "20 min"
+    },
+    {
+      "id": "V2117",
+      "name": "Grilled Meatball · Black pepper sauce",
+      "product": "Grilled Meatball",
+      "variant": "Black pepper sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "15–20 min"
+    },
+    {
+      "id": "V2118",
+      "name": "Grilled Meatball · Brown sauce",
+      "product": "Grilled Meatball",
+      "variant": "Brown sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "15–20 min"
+    },
+    {
+      "id": "V2119",
+      "name": "Grilled Meatball · No sauce",
+      "product": "Grilled Meatball",
+      "variant": "No sauce",
+      "category": "Food",
+      "section": "Kitchen Special",
+      "reference_page": 11,
+      "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
+      "price_cents": 2090,
+      "prep": "15–20 min"
+    },
+    {
+      "id": "V2120",
+      "name": "The OG Sausage",
+      "product": "The OG Sausage",
+      "variant": "",
+      "category": "Food",
+      "section": "Light Bites",
+      "reference_page": 12,
+      "description": "Sausage in a bun.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2121",
+      "name": "Nachos with Chilli Beef",
+      "product": "Nachos with Chilli Beef",
+      "variant": "",
+      "category": "Food",
+      "section": "Light Bites",
+      "reference_page": 12,
+      "description": "Nachos with chilli beef.",
+      "price_cents": 1200
+    },
+    {
+      "id": "V2122",
+      "name": "Mushroom Soup and Garlic Toast",
+      "product": "Mushroom Soup and Garlic Toast",
+      "variant": "",
+      "category": "Food",
+      "section": "Light Bites",
+      "reference_page": 12,
+      "description": "Mushroom soup served with garlic toast.",
+      "price_cents": 850
+    },
+    {
+      "id": "V2123",
+      "name": "Roti Bakar · Butter & kaya",
+      "product": "Roti Bakar",
+      "variant": "Butter & kaya",
+      "category": "Food",
+      "section": "Light Bites",
+      "reference_page": 12,
+      "description": "Toast with butter and kaya.",
+      "price_cents": 450
+    },
+    {
+      "id": "V2124",
+      "name": "Roti Bakar · Butter & pandan kaya",
+      "product": "Roti Bakar",
+      "variant": "Butter & pandan kaya",
+      "category": "Food",
+      "section": "Light Bites",
+      "reference_page": 12,
+      "description": "Toast with butter and kaya.",
+      "price_cents": 450
+    },
+    {
+      "id": "V2125",
+      "name": "Chocolate Cake",
+      "product": "Chocolate Cake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Rich chocolate cake; the earlier Matilda name is crossed out on the menu.",
+      "price_cents": 1350
+    },
+    {
+      "id": "V2126",
+      "name": "Iceberg Cheesecake",
+      "product": "Iceberg Cheesecake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Creamy cheesecake with a light chocolate finish.",
+      "price_cents": 1600
+    },
+    {
+      "id": "V2127",
+      "name": "Chocolate Fudge Cake",
+      "product": "Chocolate Fudge Cake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Rich chocolate cake with fudgy ganache.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2128",
+      "name": "Carrot Walnut Cake",
+      "product": "Carrot Walnut Cake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Moist walnut carrot cake with creamy finish.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2129",
+      "name": "Red Velvet Cake",
+      "product": "Red Velvet Cake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Red velvet layers with cream cheese frosting.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2130",
+      "name": "Banana Toffee Cake",
+      "product": "Banana Toffee Cake",
+      "variant": "",
+      "category": "Dessert",
+      "section": "Sweet Slices",
+      "reference_page": 13,
+      "description": "Banana cake with buttery toffee sweetness.",
+      "price_cents": 1500
+    },
+    {
+      "id": "V2131",
+      "name": "Laksa Johor",
+      "product": "Laksa Johor",
+      "variant": "",
+      "category": "Food",
+      "section": "Menu Baru",
+      "reference_page": 15,
+      "description": "Laksa Johor asli dengan kuah pekat kaya rempah, ulam segar dan sambal belacan.",
+      "price_cents": 1300
+    },
+    {
+      "id": "V2132",
+      "name": "Kacang Pool · Sahaja",
+      "product": "Kacang Pool",
+      "variant": "Sahaja",
+      "category": "Food",
+      "section": "Menu Baru",
+      "reference_page": 15,
+      "description": "Choose set or kacang pool only.",
+      "price_cents": 950
+    },
+    {
+      "id": "V2133",
+      "name": "Kacang Pool · Set",
+      "product": "Kacang Pool",
+      "variant": "Set",
+      "category": "Food",
+      "section": "Menu Baru",
+      "reference_page": 15,
+      "description": "Choose set or kacang pool only.",
+      "price_cents": 1150
+    },
+    {
+      "id": "V2134",
+      "name": "Roti (3 pcs)",
+      "product": "Roti (3 pcs)",
+      "variant": "",
+      "category": "Food",
+      "section": "Menu Baru",
+      "reference_page": 15,
+      "description": "Roti tambahan, 3 pieces.",
+      "price_cents": 300
+    }
+  ],
+  "menu_source_date": "2026-12-30",
+  "opening_hours": "Tue–Sun 12:00 PM–12:00 AM · Last order 11:45 PM · Closed Mondays",
+  "menu_pages": [
+    "House Signatures",
+    "Refresher",
+    "The Black Bloom",
+    "The Daily Grind",
+    "Matcha Diaries",
+    "Cocoa Collection",
+    "Sugar & Crumbs",
+    "Sebastian Cheesecake / Tiramisu",
+    "Pasta Menu I",
+    "Pasta Menu II",
+    "Kitchen Special",
+    "Light Bites",
+    "Sweet Slices",
+    "Menu Cover",
+    "Menu Baru / Kitchen Special"
+  ],
+  "unconfirmed": [
+    {
+      "name": "Peach Tea",
+      "section": "Refresher",
+      "description": "Cold. The handwritten updated price is unclear in the scan; ask staff before ordering.",
+      "page": 2
+    },
+    {
+      "name": "Oat Milk",
+      "section": "Add-ons",
+      "description": "Price cropped off the scanned page; ask staff.",
+      "page": 4
+    },
+    {
+      "name": "Whipped Cream",
+      "section": "Add-ons",
+      "description": "Price cropped off the scanned page; ask staff.",
+      "page": 4
+    },
+    {
+      "name": "Sauce Drizzle",
+      "section": "Add-ons",
+      "description": "Price cropped off the scanned page; ask staff.",
+      "page": 4
+    },
+    {
+      "name": "Croffle — Kinder Bueno",
+      "section": "Sugar & Crumbs",
+      "description": "RM 10 printed but crossed out; not orderable unless reconfirmed.",
+      "page": 7
+    },
+    {
+      "name": "Sebastian Cheesecake — Kinder Bueno",
+      "section": "Sebastian Cheesecake",
+      "description": "RM 19 printed but crossed out; not orderable unless reconfirmed.",
+      "page": 8
+    }
+  ],
+  "photo_windows": {
+    "Buttercream Latte": [
+      1,
+      681,
+      139,
+      293,
+      203
+    ],
+    "Cloudy Dalgona": [
+      1,
+      681,
+      355,
+      293,
+      203
+    ],
+    "Sarawak Latte": [
+      1,
+      681,
+      581,
+      293,
+      203
+    ],
+    "Buttercream Chocolate": [
+      1,
+      681,
+      793,
+      293,
+      203
+    ],
+    "Buttercream Matcha": [
+      1,
+      681,
+      1007,
+      293,
+      203
+    ],
+    "Borneo Matcha": [
+      1,
+      681,
+      1215,
+      293,
+      203
+    ],
+    "Butter Brew": [
+      2,
+      320,
+      83,
+      307,
+      195
+    ],
+    "Summer Rock": [
+      2,
+      320,
+      315,
+      307,
+      195
+    ],
+    "Fruity Soda": [
+      2,
+      320,
+      542,
+      307,
+      195
+    ],
+    "Eden Garden Tea": [
+      2,
+      320,
+      768,
+      307,
+      195
+    ],
+    "Lemon Tea": [
+      2,
+      320,
+      1210,
+      307,
+      195
+    ],
+    "Fruity Americano Apple": [
+      3,
+      334,
+      152,
+      320,
+      273
+    ],
+    "Fruity Americano Peach": [
+      3,
+      334,
+      478,
+      320,
+      250
+    ],
+    "Fruity Americano Mango": [
+      3,
+      334,
+      798,
+      320,
+      248
+    ],
+    "Skyfall Coffee": [
+      3,
+      334,
+      1110,
+      320,
+      265
+    ],
+    "Croffle": [
+      7,
+      154,
+      143,
+      282,
+      248
+    ],
+    "Panna Cotta Mango": [
+      7,
+      322,
+      600,
+      224,
+      180
+    ],
+    "Scones": [
+      7,
+      321,
+      873,
+      225,
+      184
+    ],
+    "Cream Puff": [
+      7,
+      326,
+      1144,
+      189,
+      140
+    ],
+    "Eclair": [
+      7,
+      329,
+      1291,
+      186,
+      133
+    ],
+    "Sebastian Cheesecake": [
+      8,
+      226,
+      85,
+      306,
+      356
+    ],
+    "Spaghetti Bolognese": [
+      9,
+      518,
+      278,
+      216,
+      215
+    ],
+    "Fettuccine Formaggio": [
+      9,
+      518,
+      523,
+      216,
+      215
+    ],
+    "Rose Cream Spaghetti": [
+      9,
+      518,
+      806,
+      216,
+      215
+    ],
+    "Milky Tom Yum": [
+      9,
+      518,
+      1053,
+      216,
+      215
+    ],
+    "Fiery Bolognese": [
+      10,
+      519,
+      304,
+      212,
+      218
+    ],
+    "Creamy Tom Yum Pasta": [
+      10,
+      519,
+      620,
+      212,
+      218
+    ],
+    "Creamy Rose Cream": [
+      10,
+      519,
+      953,
+      212,
+      218
+    ],
+    "Grilled Chicken Chop": [
+      11,
+      519,
+      322,
+      210,
+      211
+    ],
+    "Grilled Meatball": [
+      11,
+      514,
+      691,
+      210,
+      215
+    ],
+    "The OG Sausage": [
+      12,
+      132,
+      305,
+      376,
+      237
+    ],
+    "Nachos with Chilli Beef": [
+      12,
+      144,
+      608,
+      366,
+      229
+    ],
+    "Mushroom Soup and Garlic Toast": [
+      12,
+      145,
+      1030,
+      341,
+      298
+    ],
+    "Chocolate Cake": [
+      13,
+      170,
+      291,
+      349,
+      276
+    ],
+    "Carrot Walnut Cake": [
+      13,
+      173,
+      632,
+      348,
+      369
+    ],
+    "Banana Toffee Cake": [
+      13,
+      174,
+      1084,
+      347,
+      322
+    ],
+    "Laksa Johor": [
+      15,
+      411,
+      434,
+      278,
+      361
+    ],
+    "Kacang Pool": [
+      15,
+      431,
+      810,
+      265,
+      284
+    ]
+  },
+  "hold_minutes": 10
+}

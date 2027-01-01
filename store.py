@@ -1,0 +1,244 @@
+"""Database contract for NOVA QR café. SQLite locally or PostgreSQL for durable cloud use."""
+from __future__ import annotations
+import json, sqlite3, uuid
+from contextlib import contextmanager
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+MYT = ZoneInfo("Asia/Kuala_Lumpur")
+TABLE_STATES = ("Available", "Occupied", "Cleaning", "Reserved")
+ORDER_STATES = ("Submitted", "Accepted", "Preparing", "Ready", "Served", "Cancelled")
+NEXT_STATE = {"Submitted": ("Accepted", "Cancelled"), "Accepted": ("Preparing", "Cancelled"),
+              "Preparing": ("Ready", "Cancelled"), "Ready": ("Served", "Cancelled"),
+              "Served": (), "Cancelled": ()}
+TIMESTAMP_COL = {"Accepted": "accepted_at", "Preparing": "preparing_at",
+                 "Ready": "ready_at", "Served": "served_at", "Cancelled": "cancelled_at"}
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def local_time(iso):
+    if not iso: return ""
+    return datetime.fromisoformat(iso).astimezone(MYT).strftime("%Y-%m-%d %H:%M:%S")
+
+def minutes(a,b):
+    if not a or not b: return None
+    return round((datetime.fromisoformat(b)-datetime.fromisoformat(a)).total_seconds()/60,2)
+
+def money(cents):
+    return f"RM {cents / 100:.2f}"
+
+class Store:
+    def __init__(self, path, database_url=""):
+        self.path = str(path)
+        self.database_url = database_url or ""
+        self.pg = bool(self.database_url)
+        if self.pg:
+            from psycopg.rows import dict_row
+            from psycopg_pool import ConnectionPool
+            self.pool = ConnectionPool(
+                self.database_url, min_size=0, max_size=4, timeout=12,
+                max_idle=60, check=ConnectionPool.check_connection,
+                kwargs={"row_factory": dict_row, "connect_timeout": 8, "prepare_threshold": None},
+                open=True)
+
+
+    @contextmanager
+    def conn(self, write=False):
+        if self.pg:
+            with self.pool.connection() as db:
+                yield db
+            return
+        else:
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+            db = sqlite3.connect(self.path, timeout=10)
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA busy_timeout=10000")
+            db.execute("PRAGMA foreign_keys=ON")
+            if write: db.execute("BEGIN IMMEDIATE")
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+
+    def execute(self, db, sql, args=()):
+        return db.execute(sql.replace("?", "%s") if self.pg else sql, args)
+
+    def rows(self, db, sql, args=()):
+        return [dict(r) for r in self.execute(db, sql, args).fetchall()]
+
+    def init(self, config):
+        self.active_menu_ids = {m["id"] for m in config["menu"]}
+        with self.conn(True) as db:
+            for sql in [
+                """CREATE TABLE IF NOT EXISTS cafe_tables (
+                    id TEXT PRIMARY KEY, label TEXT NOT NULL, capacity INTEGER NOT NULL,
+                    zone TEXT NOT NULL, status TEXT NOT NULL, updated_at TEXT NOT NULL,
+                    hold_owner TEXT, hold_until TEXT)""",
+                """CREATE TABLE IF NOT EXISTS menu (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,
+                    description TEXT NOT NULL, price_cents INTEGER NOT NULL,
+                    available INTEGER NOT NULL DEFAULT 1)""",
+                """CREATE TABLE IF NOT EXISTS orders (
+                    id TEXT PRIMARY KEY, table_id TEXT REFERENCES cafe_tables(id),
+                    items TEXT NOT NULL, total_cents INTEGER NOT NULL, note TEXT NOT NULL,
+                    status TEXT NOT NULL, channel TEXT NOT NULL,
+                    started_at TEXT, submitted_at TEXT NOT NULL, accepted_at TEXT,
+                    preparing_at TEXT, ready_at TEXT, served_at TEXT, cancelled_at TEXT,
+                    first_drink_at TEXT, updated_at TEXT NOT NULL,
+                    service_type TEXT NOT NULL, payment_method TEXT NOT NULL, paid_at TEXT)""",
+                "CREATE INDEX IF NOT EXISTS orders_time_idx ON orders(submitted_at)",
+                "CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status, submitted_at)",
+                "CREATE UNIQUE INDEX IF NOT EXISTS table_hold_owner_idx ON cafe_tables(hold_owner) WHERE hold_owner IS NOT NULL"
+            ]: self.execute(db, sql)
+            # Sync approved JSON configuration without resetting staff-managed status.
+            for t in config["tables"]:
+                self.execute(db, """INSERT INTO cafe_tables(id,label,capacity,zone,status,updated_at) VALUES(?,?,?,?,?,?)
+                    ON CONFLICT(id) DO UPDATE SET label=excluded.label, capacity=excluded.capacity, zone=excluded.zone""",
+                    (t["id"],t["label"],t["capacity"],t["zone"],"Available",now()))
+            for m in config["menu"]:
+                self.execute(db, """INSERT INTO menu VALUES(?,?,?,?,?,1)
+                    ON CONFLICT(id) DO UPDATE SET name=excluded.name, category=excluded.category,
+                    description=excluded.description, price_cents=excluded.price_cents""",
+                    (m["id"],m["name"],m["category"],m["description"],m["price_cents"]))
+
+    def _expire_holds(self, db):
+        ts=now()
+        self.execute(db,"UPDATE cafe_tables SET status='Available', hold_owner=NULL, hold_until=NULL, updated_at=? WHERE status='Reserved' AND hold_owner IS NOT NULL AND hold_until<=?",(ts,ts))
+
+    def tables(self):
+        with self.conn(True) as db:
+            self._expire_holds(db)
+            return self.rows(db, "SELECT * FROM cafe_tables ORDER BY id")
+
+    def book(self, table_id, owner, party_size=1, hold_minutes=10):
+        try: uuid.UUID(owner)
+        except (ValueError,TypeError,AttributeError): raise ValueError("Invalid booking session.")
+        if type(party_size) is not int or party_size<1 or not 1<=hold_minutes<=30: raise ValueError("Invalid booking size or duration.")
+        with self.conn(True) as db:
+            self._expire_holds(db)
+            # Rollback also preserves any old hold if the requested table is unavailable.
+            self.execute(db,"UPDATE cafe_tables SET status='Available', hold_owner=NULL,hold_until=NULL,updated_at=? WHERE hold_owner=? AND id<>?",(now(),owner,table_id))
+            ts=now()
+            expiry=(datetime.now(timezone.utc)+timedelta(minutes=hold_minutes)).isoformat(timespec="seconds")
+            r=self.execute(db,"UPDATE cafe_tables SET status='Reserved', hold_owner=?, hold_until=?,updated_at=? WHERE id=? AND capacity>=? AND (status='Available' OR (status='Reserved' AND hold_owner=?))",(owner,expiry,ts,table_id,party_size,owner))
+            if r.rowcount!=1: raise ValueError("This table is unavailable or too small. Choose another table.")
+            return self.rows(db,"SELECT * FROM cafe_tables WHERE id=?",(table_id,))[0]
+
+    def release(self, owner):
+        with self.conn(True) as db:
+            self.execute(db,"UPDATE cafe_tables SET status='Available',hold_owner=NULL,hold_until=NULL,updated_at=? WHERE status='Reserved' AND hold_owner=?",(now(),owner))
+
+
+    def menu_items(self):
+        with self.conn() as db:
+            rows = self.rows(db, "SELECT * FROM menu ORDER BY id")
+            return [m for m in rows if m["id"] in self.active_menu_ids] if hasattr(self,"active_menu_ids") else rows
+
+    def set_table(self, table_id, state):
+        if state not in TABLE_STATES: raise ValueError("Invalid table status.")
+        with self.conn(True) as db:
+            r=self.execute(db,"UPDATE cafe_tables SET status=?, updated_at=?, hold_owner=NULL, hold_until=NULL WHERE id=?",(state,now(),table_id))
+            if r.rowcount != 1: raise ValueError("Table not found.")
+
+    def set_menu_availability(self, item_id, available):
+        with self.conn(True) as db:
+            r=self.execute(db,"UPDATE menu SET available=? WHERE id=?",(int(bool(available)),item_id))
+            if r.rowcount != 1: raise ValueError("Menu item not found.")
+
+    def submit(self, table_id, cart, note, started_at, order_id, service_type="Dine-in", owner=None, payment_method="Pay at counter"):
+        if service_type not in ("Dine-in","Takeaway"): raise ValueError("Select a valid order type.")
+        if payment_method!="Pay at counter": raise ValueError("Unsupported payment option.")
+        if service_type=="Takeaway": table_id=None
+        if not cart: raise ValueError("Your cart is empty.")
+        if len(str(note)) > 240: raise ValueError("Notes must be 240 characters or fewer.")
+        if not isinstance(cart,dict) or len(cart)>40: raise ValueError("Invalid cart.")
+        if any(type(q) is not int or not 1 <= q <= 20 for q in cart.values()):
+            raise ValueError("Each item quantity must be between 1 and 20.")
+        if sum(cart.values())>40: raise ValueError("Maximum 40 items per order.")
+        try: uuid.UUID(order_id)
+        except ValueError: raise ValueError("Invalid order reference.")
+        with self.conn(True) as db:
+            # Idempotent retry using same UUID within a customer session.
+            existing=self.rows(db,"SELECT * FROM orders WHERE id=?",(order_id,))
+            if existing: return existing[0]
+            self._expire_holds(db)
+            if service_type=="Dine-in":
+                ts=self.rows(db,"SELECT * FROM cafe_tables WHERE id=?"+(" FOR UPDATE" if self.pg else ""),(table_id,))
+                if not ts: raise ValueError("Book a valid table first.")
+                t=ts[0]
+                if not owner or t["status"]!="Reserved" or t["hold_owner"]!=owner or not t["hold_until"] or t["hold_until"]<=now():
+                    raise ValueError("Your booking is unavailable or expired. Return to Tables and book again.")
+            menu={m["id"]:m for m in self.rows(db,"SELECT * FROM menu")}
+            items=[]
+            for item_id, qty in cart.items():
+                m=menu.get(item_id)
+                if not m or not m["available"] or (hasattr(self,"active_menu_ids") and item_id not in self.active_menu_ids): raise ValueError("An item is no longer available. Update your cart.")
+                items.append({"id":item_id,"name":m["name"],"category":m["category"],"qty":qty,"price_cents":m["price_cents"]})
+            total=sum(i["price_cents"]*i["qty"] for i in items)
+            timestamp=now()
+            self.execute(db, """INSERT INTO orders(id,table_id,items,total_cents,note,status,channel,started_at,submitted_at,updated_at,service_type,payment_method)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING""",
+                (order_id,table_id,json.dumps(items,ensure_ascii=False),total,str(note).strip(),"Submitted","QR",started_at,timestamp,timestamp,service_type,payment_method))
+            if service_type=="Dine-in":
+                self.execute(db,"UPDATE cafe_tables SET status='Occupied',hold_owner=NULL,hold_until=NULL,updated_at=? WHERE id=? AND hold_owner=?",(timestamp,table_id,owner))
+            return self.rows(db,"SELECT * FROM orders WHERE id=?",(order_id,))[0]
+
+    def confirm_payment(self, order_id):
+        with self.conn(True) as db:
+            rows=self.rows(db,"SELECT * FROM orders WHERE id=?"+(" FOR UPDATE" if self.pg else ""),(order_id,))
+            if not rows: raise ValueError("Order not found.")
+            o=rows[0]
+            if o["paid_at"]: return
+            if o["status"]!="Submitted": raise ValueError("Only an open submitted order can be paid.")
+            ts=now()
+            self.execute(db,"UPDATE orders SET paid_at=?,updated_at=? WHERE id=?",(ts,ts,order_id))
+
+    def get_order(self, order_id):
+        with self.conn() as db:
+            rows=self.rows(db,"SELECT * FROM orders WHERE id=?",(order_id,))
+            return rows[0] if rows else None
+
+    def period_orders(self,start,end):
+        bounds=tuple(datetime(d.year,d.month,d.day,tzinfo=MYT).astimezone(timezone.utc).isoformat(timespec="seconds") for d in (start,end))
+        with self.conn() as db:
+            return self.rows(db,"SELECT items,status,submitted_at,paid_at,accepted_at,total_cents,service_type FROM orders WHERE submitted_at>=? AND submitted_at<?",bounds)
+
+    def orders(self, active_only=False):
+        with self.conn() as db:
+            where=" WHERE status NOT IN ('Served','Cancelled')" if active_only else ""
+            return self.rows(db,"SELECT * FROM orders"+where+" ORDER BY submitted_at DESC, id DESC")
+
+    def advance(self, order_id, state):
+        if state not in ORDER_STATES: raise ValueError("Invalid order status.")
+        with self.conn(True) as db:
+            rows=self.rows(db,"SELECT * FROM orders WHERE id=?" + (" FOR UPDATE" if self.pg else ""),(order_id,))
+            if not rows: raise ValueError("Order not found.")
+            order=rows[0]
+            if state == order["status"]: return
+            if state not in NEXT_STATE[order["status"]]:
+                raise ValueError("Order status changed. Refresh and choose a valid action.")
+            if state=="Accepted" and not order["paid_at"]:
+                raise ValueError("Confirm counter payment before accepting the order.")
+            ts=now()
+            column=TIMESTAMP_COL[state]
+            self.execute(db,f"UPDATE orders SET status=?, {column}=?, updated_at=? WHERE id=?",(state,ts,ts,order_id))
+            # Table turnover remains staff-managed, even after service/cancellation.
+
+    def first_drink(self, order_id):
+        with self.conn(True) as db:
+            rows=self.rows(db,"SELECT * FROM orders WHERE id=?" + (" FOR UPDATE" if self.pg else ""),(order_id,))
+            if not rows: raise ValueError("Order not found.")
+            o=rows[0]
+            if o["first_drink_at"]: return
+            if o["status"] not in ("Accepted","Preparing","Ready","Served") or not o["accepted_at"]:
+                raise ValueError("Accept the order first.")
+            if not any(i["category"] in ("Coffee","Non-coffee") for i in json.loads(o["items"])):
+                raise ValueError("No beverage in this order.")
+            ts=now()
+            self.execute(db,"UPDATE orders SET first_drink_at=?, updated_at=? WHERE id=?",(ts,ts,order_id))
