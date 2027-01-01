@@ -56,11 +56,17 @@ def draw(tables, owner=None, scanned='', book=None, selected=None):
     <path d="M88 658V710M182 590V710M288 590V710" stroke="#718365" stroke-dasharray="4 6"/>
     <g fill="#708a67"><circle cx="45" cy="606" r="8"/><circle cx="54" cy="611" r="6"/><circle cx="135" cy="686" r="9"/><circle cx="145" cy="681" r="6"/></g>''']
     css=CSS
+    last=st.session_state.get("old_statuses6",{})
+    st.session_state.old_statuses6=states.copy()
+
     for t in tables:
         tid=t['id']
         x,y=t['x'],t['y']
         state=states[tid]
         color=COLORS[state]
+        if tid in last and state!=last[tid]:
+            css+=f".st-key-spot_{tid} button{{animation:tableChange6 1s ease 2!important}}"
+
         cap=t['capacity']
         kind=t['shape']
         w=84 if kind=='bar' else 60 if cap>=4 else 50

@@ -1,5 +1,22 @@
-# NOVA · Rumah Kopi 38 | V5.0 Cloud
+# NOVA · Rumah Kopi 38 | V6.0 Cloud
 Streamlit self-ordering prototype for the NOVA ICC project at Rumah Kopi 38. Customers can tick a tabletop, confirm a 10-minute hold, browse 134 priced variants, and request counter payment. Takeaway skips seating. Staff manage availability, orders, QR codes and ICC exports. The café handles payment separately.
+
+## Updating the existing V5 site
+
+1. Keep the same GitHub repository, main branch, app.py entry point, Streamlit URL and Neon connection. Existing QR links use that URL. Check any local menu, price or layout edits against cafe.json before committing. The startup sync updates product descriptions, prices and table capacities from this file.
+2. Back up or branch the existing database. Deploy between services after active sessions finish. Browsers may lose carts, order tracking and queue positions on a restart.
+3. Extract the ZIP. Upload the contents at repository root in one commit, preserving assets/dishes, assets/menu, .streamlit and tests. Include requirements.txt, service.py, icc.py, assets/sign.webp and the blank NOVA_Field_Sheet.xlsx. Keep filled workbooks, live credentials and databases out of GitHub.
+4. Keep existing Streamlit Secrets. Use DEMO_MODE = false only with the intended pilot database. Add a private OWNER_PASSWORD if you want the extra owner check. The existing PostgreSQL role must be able to create new tables. The application adds nova_queue, nova_feedback and nova_stations on startup. No order history is deleted. Verify Shared PostgreSQL storage on the sidebar.
+5. Use an isolated test database for practice. Test with two phones and a staff session. Verify a table can only be held once, mixed orders require both stations, feedback appears once and the PDF downloads. Keep test transactions out of research evidence.
+
+### V6 service guide
+
+- **Menu book → Photo edition** shows 74 AI illustrations for 134 priced variants. The same images appear in ordering. Verify serving sizes, garnishes, ingredients and options with café staff. Original scans remain in Menu book. Cart customisation sends requests to staff for all units of that variant. Requests do not change prices.
+- **Tables** offers an anonymous queue for parties of 1–6 when no remaining table fits. Waiting tickets expire after 60 minutes. Keep the same browser tab on Tables. Table refreshes and booking attempts allocate the smallest suitable table in arrival order, allowing a smaller party to use a smaller table. The automatic hold lasts 10 minutes by default. Switching to takeaway leaves the queue. Staff can remove absent parties from Tables.
+- **Staff console → Live orders** confirms counter payment and accepts the ticket. **Kitchen** shows separate food and drink stations. Start prep and complete each station. A mixed order becomes ready only after both stations finish. Serve or collect from Live orders. Staff still update cleaning and availability manually.
+- **Sound alerts** in the sidebar are optional. Use Test sound to check audio permissions. Keep the relevant page open. Alerts use browser audio on refresh for new orders, kitchen tickets, allocated tables and ready orders. There are no background push notifications.
+- **My order** offers optional feedback after service. One response per order covers overall stars, ease, speed and an optional comment. Avoid personal information. Owner analytics adds feedback, preparation times, previous period comparison and a two-page PDF. Comments stay out of the PDF.
+- **ICC analytics** accepts the original NOVA field sheet. Use the first 200 Order Log rows and 60 Window Log rows starting at row 5. Use Excel date and time cells, match shifts manually, and check counts before upload. The app computes separate medians for valid pairs and compares all baseline and pilot rows. Uploaded observations are session-only. It does not infer arrivals or abandonments from QR orders. Keep the completed workbook privately.
 
 ## 1. Upload to GitHub
 1. Extract the entire ZIP into a new folder. Find the folder containing app.py.
@@ -90,12 +107,12 @@ On Windows with Python 3.11 installed, double-click RUN_NOVA.bat and visit http:
 | QR opens the wrong screen | Enter the deployed customer URL in QR studio, regenerate the PNG and scan it from a phone. |
 
 ## Verification
-The Python 3.11 suite covers 24 tests, including simultaneous taps, switching selections, expiry, stock, checkout, staff access and order tracking. A separate local PostgreSQL 16 check verified one successful hold out of four simultaneous attempts, payment confirmation, order completion and persistence after reconnection. Live cloud credentials and hosting remain to be configured.
+The Python 3.11 suite covers 29 tests, including simultaneous taps, switching selections, expiry, stock, checkout, staff access and order tracking. A separate local PostgreSQL 16 check verified one successful hold out of four simultaneous attempts, payment confirmation, order completion and persistence after reconnection. Live cloud credentials and hosting remain to be configured.
 
 [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Cloud secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
 ## V5.0 · Owner analytics
-Update the full repository including insights.py, assets/sign.png, assets/style.css and requirements.txt. The homepage uses an AI-enhanced version of the supplied storefront photo. Keep existing database settings. No live orders or credentials are bundled.
+Update the full repository including insights.py, assets/sign.webp, assets/style.css and requirements.txt. The homepage uses an AI-enhanced version of the supplied storefront photo. Keep existing database settings. No live orders or credentials are bundled.
 
 Open Staff console → Owner analytics. By default any signed-in staff member can open this view. To require a second password set OWNER_PASSWORD in Streamlit Secrets to a separate private value of at least 12 characters. This protects the new analytics screen only. Staff still need operational order details and have the original ICC export. Lock the owner screen after use.
 

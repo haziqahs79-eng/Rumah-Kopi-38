@@ -337,3 +337,23 @@ box-shadow:0 26px 50px #0b0605b0,0 0 40px #eab47527;transform:rotate(-25deg);ani
 .st-key-period38 [role=radiogroup]>div>label>div>div:first-child{display:none}
 .st-key-period38 [role=radiogroup]>div>label[data-selected]{background:#ffd29a26;box-shadow:inset 0 0 0 1px #ffcd92}
 @media(max-width:760px){.st-key-staff_nav [role=radiogroup]>div{flex:1 1 30%}.st-key-staff_nav [role=radiogroup]>div>label p{font-size:12px!important;text-align:center}}
+/* NOVA 6 */
+.plate6{overflow:hidden;aspect-ratio:1;border-radius:18px;box-shadow:0 12px 24px #100b0744;position:relative;margin-bottom:16px;background:#241911}
+.plate6>div{position:absolute;inset:0;transform:scale(1.022);transition:transform .6s ease,filter .5s}
+.plate6:hover>div{transform:scale(1.09);filter:brightness(1.06)}
+[data-testid=stVerticalBlockBorderWrapper]:has(.plate6){background:linear-gradient(135deg,#40332b77,#1a1616aa);backdrop-filter:blur(12px)}
+.floorstats span{transition:all .28s ease}
+.st-key-cafe_map [class*="st-key-spot_"] button:enabled:hover{animation:glow38 .5s ease}
+.flow-stage.current,.floorstats b{animation:glow38 2s ease infinite}
+[data-testid=stProgress] [role=progressbar]>div{transition:width .55s ease}
+@media(max-width:760px){.plate6{max-width:360px;margin:0 auto 12px}.st-key-staff_nav [role=radiogroup]>div{flex:1 1 30%}.st-key-customer_nav [role=radiogroup]>div{flex:1 1 16%}.st-key-customer_nav [role=radiogroup]>div>label p{white-space:normal!important}.nightCopy h1{line-height:1.12!important}}
+.gallery6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery6 article{background:linear-gradient(140deg,#49352288,#1d1918);border:1px solid #d3a56944;border-radius:24px;padding:14px;transition:transform .28s}
+.gallery6 article:hover{transform:translateY(-3px)}
+.gallery6 h4{font:600 24px/1.2 Georgia,serif;color:#ffdfab;margin:16px 0 12px;padding:0}
+.row6{display:flex;gap:5px;justify-content:space-between;font-size:14px;flex-wrap:wrap;border-top:1px solid #ffdebf22;padding:7px 0}
+.row6 span{color:#ddcdbf}
+.row6 b{color:#97dfc4}
+@media(max-width:800px){.gallery6{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery6 article{padding:8px;border-radius:18px}.gallery6 h4{font-size:18px}.row6{font-size:12px}.st-key-staff_nav [role=radiogroup]>div{flex:1 1 28%}}
+@keyframes tableChange6{0%,100%{filter:none}45%{background:#ffde9a50;box-shadow:inset 0 0 10px #ffda77}}
+@media(prefers-reduced-motion:reduce){.st-key-cafe_map button{animation:none!important}}

@@ -5,7 +5,8 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 import pandas as pd
 import qrcode
-import floor, insights
+import floor, insights, service, icc
+from datetime import timedelta
 import streamlit as st
 from store import Store, TABLE_STATES, ORDER_STATES, NEXT_STATE, MYT, now, local_time, minutes, money
 
@@ -79,6 +80,7 @@ def service_label(o):
 
 def choose_service(service):
     st.session_state.pending_table=None
+    if service=="Takeaway": st.session_state.waiting6=False
     if st.session_state.service_type!=service:
         db.release(st.session_state.booking_owner)
     st.session_state.service_type=service
@@ -90,10 +92,10 @@ def start_page():
     a,b=st.columns(2)
     with a, st.container(border=True):
         raw("""<div class="mode-card"><div class="mode-visual dining-scene"><div class="mini-table"><b></b><i></i><i></i><i></i><i></i></div></div><h3>Dine-in</h3><p>Find an available table, reserve it and enjoy your order here.</p></div>""")
-        st.button("Select dine-in",type="primary",key="choose_dine",use_container_width=True,on_click=choose_service,args=("Dine-in",))
+        st.button("Select dine-in",type="primary",key="choose_dine",width="stretch",on_click=choose_service,args=("Dine-in",))
     with b,st.container(border=True):
         raw("""<div class="mode-card"><div class="mode-visual"><div class="bag-3d"><div></div><span>38</span></div></div><h3>Takeaway</h3><p>Order from the menu, pay at the counter and collect when ready.</p></div>""")
-        st.button("Select takeaway",key="choose_takeaway",type="primary",use_container_width=True,on_click=choose_service,args=("Takeaway",))
+        st.button("Select takeaway",key="choose_takeaway",type="primary",width="stretch",on_click=choose_service,args=("Takeaway",))
     if DEMO: st.caption("Demo only · practice orders and estimated seating. No real payment is taken.")
 
 
@@ -102,10 +104,10 @@ def section(title, detail=""):
 
 @st.cache_data
 def banner_bytes():
-    return base64.b64encode((ROOT / "assets/sign.png").read_bytes()).decode()
+    return base64.b64encode((ROOT / "assets/sign.webp").read_bytes()).decode()
 
 def hero():
-    raw(f"""<div class="night38"><img alt="Illuminated Rumah Kopi 38 sign at dusk" src="data:image/png;base64,{banner_bytes()}"><div class="nightCopy">
+    raw(f"""<div class="night38"><img alt="Illuminated Rumah Kopi 38 sign at dusk" src="data:image/webp;base64,{banner_bytes()}"><div class="nightCopy">
     <div class="hero-kicker"><span class="microdot"></span> CAFÉ & EATERY · PASIR GUDANG</div>
     <h1>Good coffee.<br><i>Better moments.</i></h1>
     <p>Choose dine-in or takeaway, then explore the menu at your own pace.</p></div></div>""")
@@ -171,6 +173,7 @@ def tick_table(tid):
 def live_tables():
     tables=mapped_tables(db.tables())
     hold=my_hold(tables)
+    if service.waitlist(db,tables,hold):return
     if hold:
         st.success(f"{hold['label']} held until {local_time(hold['hold_until'])[11:19]} MYT. Select another table and confirm to switch.")
         if st.button("Release my booking",key="release_booking",width="stretch"):
@@ -218,20 +221,14 @@ def hold_clock(tid,expiry):
     raw(f'<style>{floor.CSS}</style><div class="timer38"><span>Dine-in · {e(tid)}</span><b>{seconds//60:02}:{seconds%60:02} left</b><span>{"Finish checkout soon" if seconds<=90 else "Table held"}</span></div>')
 
 @st.cache_data
-def image_data(page):
-    path=ROOT/"assets"/"menu"/(f"page-{page:02}.jpg" if page<15 else "new_board.webp")
-    mime="image/jpeg" if page<15 else "image/webp"
-    return f"data:{mime};base64,"+base64.b64encode(path.read_bytes()).decode("ascii")
+def sheet_data(idx):
+    return base64.b64encode((ROOT/"assets"/"dishes"/f"{idx}.webp").read_bytes()).decode()
 
-def photo_art(product, symbol):
-    window=CONFIG.get("photo_windows",{}).get(product)
-    if not window:
-        return f'<div class="menu-art" aria-hidden="true">{symbol}</div>'
-    pg,x,y,w,h=window
-    W,H=(1157,1638) if pg<15 else (1200,1600)
-    sx,sy=W/w*100,H/h*100
-    px,py=x/(W-w)*100,y/(H-h)*100
-    return f'<div class="menu-art food-photo" role="img" aria-label="{e(product)} menu photo" style="background-image:var(--scan-{pg});background-size:{sx:.3f}% {sy:.3f}%;background-position:{px:.3f}% {py:.3f}%;aspect-ratio:{w}/{h}"></div>'
+def photo_art(index):
+    sheet,k=divmod(index,12)
+    cols,rows=(2,1) if sheet==6 else (4,3)
+    x,y=k%cols,k//cols
+    return f'<div class="plate6"><div style="background-image:var(--dish{sheet});background-size:{cols*100}% {rows*100}%;background-position:{100*x/(cols-1)}% {100*y/max(rows-1,1)}%"></div></div>'
 
 def menu_page():
     if not st.session_state.service_type:
@@ -245,6 +242,9 @@ def menu_page():
     else:
         raw('<div class="journey"><span>TAKEAWAY</span><strong>Order for pickup</strong><small>Collect once ready</small></div>')
     section("Explore our menu")
+    if st.session_state.cart:
+        subtotal=sum(MENU_META[k]["price_cents"]*v for k,v in st.session_state.cart.items())
+        if st.button(f"Review order   ·   {sum(st.session_state.cart.values())} items   ·   {money(subtotal)}",key="quickcart6",type="primary",width="stretch"):go("My order")
     menu = [dict(m, **{k:v for k,v in MENU_META[m["id"]].items() if k not in m}) for m in db.menu_items() if m["id"] in MENU_META]
     sections = list(dict.fromkeys(m["section"] for m in menu))
     # Put new dishes and specials prominently, retaining the original menu headings.
@@ -265,16 +265,15 @@ def menu_page():
     page_count=max(1,(len(products)+11)//12)
     page=st.selectbox("Page",list(range(1,page_count+1)),key=f"catalog_page_{category}_{q}" ) if page_count>1 else 1
     if products: st.caption(f"{len(products)} menu selections" + (" across all collections" if q else ""))
-    shown=products[(page-1)*12:page*12]
-    pages={CONFIG["photo_windows"][m[0]["product"]][0] for m in shown if m[0]["product"] in CONFIG.get("photo_windows",{})}
-    if pages:
-        raw("<style>:root{"+ "".join(f"--scan-{pg}:url({image_data(pg)});" for pg in sorted(pages))+"}</style>")
+    st.caption("AI illustrations · Serving size, toppings and selected variants may differ. See Menu book for the original café scans.")
+    sheets=sorted({g[0]["photo"]//12 for g in products[(page-1)*12:page*12]})
+    raw("<style>:root{"+"".join(f"--dish{i}:url(data:image/webp;base64,{sheet_data(i)});" for i in sheets)+"}</style>")
     for start in range((page-1)*12,min(page*12,len(products)),3):
         columns=st.columns(3)
         for col,options in zip(columns,products[start:min(start+3,page*12)]):
             with col, st.container(border=True):
                 first=options[0]
-                raw(f"""<div class="menu-card">{photo_art(first["product"],symbols.get(first["category"],"✦"))}
+                raw(f"""<div class="menu-card">{photo_art(first["photo"])}
                   <div class="cat">{e(first['section'].upper())}</div><div class="name">{e(first['product'])}</div>
                   <div class="desc">{e(first['description'])}</div></div>""")
                 if first.get("prep"):
@@ -291,18 +290,33 @@ def menu_page():
                 qty=st.session_state.cart.get(item_id,0)
                 st.button(f"{'Add to order' if not qty else f'Add another ({qty})'}  ＋" if m["available"] else "Sold out",
                           key=f"add_{item_id}", disabled=not bool(m["available"]) or qty>=20 or sum(st.session_state.cart.values())>=40,
-                          on_click=change_cart,args=(item_id,1),use_container_width=True)
+                          on_click=change_cart,args=(item_id,1),width="stretch")
     if unconfirmed:
         with st.expander("Items to confirm with staff"):
             for m in unconfirmed:
                 st.markdown(f"**{e(m['name'])}** — {e(m['description'])}")
             st.caption("These listings cannot be added to an order until the café confirms them.")
     def go_to_cart(): st.session_state.customer_nav = "My order"
-    st.button("Review my order", type="primary", use_container_width=True, key="review_bottom",
+    st.button("Review my order", type="primary", width="stretch", key="review_bottom",
               disabled=not st.session_state.cart, on_click=go_to_cart)
 
 def menu_book():
-    section("Original menu book","CAFÉ MENU REFERENCE")
+    section("Menu book","RUMAH KOPI 38")
+    if st.radio("Edition",["Photo edition","Original scans"],horizontal=True)=="Photo edition":
+        items=CONFIG["menu"]
+        group=st.selectbox("Collection",list(dict.fromkeys(i['section'] for i in items)))
+        st.caption("AI illustrations · Portions and options may vary. Open Menu to place an order.")
+        byname={}
+        for item in items:
+            if item["section"]==group:byname.setdefault(item["product"],[]).append(item)
+        for idx in {g[0]["photo"]//12 for g in byname.values()}:
+            raw("<style>:root{--dish"+str(idx)+":url(data:image/webp;base64,"+sheet_data(idx)+");}</style>")
+        tiles=[]
+        for name,group_items in byname.items():
+            prices="".join(f'<div class="row6"><span>{e(i["variant"] or "Original")}</span><b>{money(i["price_cents"])}</b></div>' for i in group_items)
+            tiles.append(f'<article>{photo_art(group_items[0]["photo"])}<h4>{e(name)}</h4>{prices}</article>')
+        raw('<div class="gallery6">'+"".join(tiles)+'</div>')
+        return
     names=CONFIG["menu_pages"]
     choice=st.selectbox("Select menu page",list(range(1,16)),index=13,format_func=lambda i:f"{i:02} · {names[i-1]}")
     path=ROOT/"assets"/"menu"/(f"page-{choice:02}.jpg" if choice<15 else "new_board.webp")
@@ -329,12 +343,17 @@ def order_progress(o):
 def customer_orders():
     if not st.session_state.my_orders: return
     section("Track your orders","AUTO-REFRESHES")
-    for oid in reversed(st.session_state.my_orders):
-        o=db.get_order(oid)
+    current=[db.get_order(k) for k in reversed(st.session_state.my_orders)]
+    service.alert('ready_ids',{o['id'] for o in current if o and o['status']=='Ready'},'Your order is ready')
+    for o in current:
+        if o:oid=o['id']
         if not o: continue
         with st.container(border=True):
             raw(f'<div class="order-title">Order #{e(o["id"][:8].upper())}</div><div class="order-table">{e(service_label(o))} · {e(local_time(o["submitted_at"]))} MYT</div>')
             order_progress(o)
+            if o['status']!='Cancelled':
+                st.progress({'Submitted':25 if o['paid_at'] else 10,'Accepted':40,'Preparing':65,'Ready':90,'Served':100}[o['status']],text=o['status'])
+            if o['status']=='Served':service.feedback(db,oid)
             items=json.loads(o["items"])
             st.caption(" · ".join(f"{i['qty']}× {i['name']}" for i in items)+f"  |  {money(o['total_cents'])}")
             if o["status"]=="Cancelled": continue
@@ -356,6 +375,7 @@ def cart_page():
         customer_orders()
         return
     total=0
+    requests=[]
     for mid,qty in list(cart.items()):
         item=menu.get(mid)
         if not item: continue
@@ -363,10 +383,15 @@ def cart_page():
             a,b,c,d=st.columns([4,1,1,1.5])
             a.markdown(f"**{e(item['name'])}**")
             a.caption(f"{money(item['price_cents'])} each" + (" · Sold out" if not item['available'] else ""))
-            b.button("−",key=f"minus_{mid}",on_click=change_cart,args=(mid,-1),use_container_width=True)
-            c.button("+",key=f"plus_{mid}",on_click=change_cart,args=(mid,1),disabled=qty>=20 or not item["available"] or sum(cart.values())>=40,use_container_width=True)
+            b.button("−",key=f"minus_{mid}",on_click=change_cart,args=(mid,-1),width="stretch")
+            c.button("+",key=f"plus_{mid}",on_click=change_cart,args=(mid,1),disabled=qty>=20 or not item["available"] or sum(cart.values())>=40,width="stretch")
             d.markdown(f"**× {qty}**")
             total+=qty*item["price_cents"]
+            with st.expander("Customise · "+item["name"]):
+                choices=["Less sweet","No added sugar","Less ice","No ice"] if item["category"] in ("Coffee","Non-coffee") else ["Sauce on side","No garnish"]
+                request=st.selectbox("Request for all units",["Standard"]+choices,key="custom6_"+mid)
+                if request!="Standard":requests.append(item["name"]+" - "+request)
+                st.caption("Subject to staff confirmation. Confirm allergies at the counter.")
     st.metric("Order total",money(total))
     service=st.session_state.service_type
     if not service:
@@ -382,11 +407,13 @@ def cart_page():
     table_id=hold["id"] if hold else None
     st.caption(f"{service} · {hold['label']}" if hold else "Takeaway · collect at the counter")
     note=st.text_area("Order note (optional)",placeholder="e.g. Less ice. Confirm allergies with staff.",max_chars=240)
+    note=" | ".join(requests+([note] if note else []))
+    if len(note)>240:st.warning("Shorten requests to 240 characters in total.")
     with st.container(border=True):
         st.markdown("### Payment")
         st.write("Pay at the café counter. Staff will confirm payment before processing your order.")
         st.caption("Prototype only: does not charge, collect bank or card details, or process refunds.")
-    if st.button("Checkout & request payment",type="primary",use_container_width=True,key="checkout"):
+    if st.button("Checkout & request payment",type="primary",width="stretch",key="checkout"):
         try:
             o=db.submit(table_id,dict(cart),note,st.session_state.started_at,st.session_state.pending_id,service,st.session_state.booking_owner)
             if o["id"] not in st.session_state.my_orders: st.session_state.my_orders.append(o["id"])
@@ -435,6 +462,7 @@ def staff_orders():
     if not st.session_state.staff: return
     all_orders=db.orders()
     active=[o for o in all_orders if o["status"] not in ("Served","Cancelled")]
+    service.alert("staff_ids",{o["id"] for o in active},"New customer order")
     today=datetime.now(MYT).strftime("%Y-%m-%d")
     today_orders=[o for o in all_orders if local_time(o["submitted_at"]).startswith(today)]
     a,b,c=st.columns(3)
@@ -449,6 +477,7 @@ def staff_orders():
             a,b=st.columns([3,1])
             a.markdown(f"### #{e(oid[:8].upper())} · {e(service_label(o))}")
             b.markdown(f"**{e(o['status'])}**")
+            if o["accepted_at"] and not o["ready_at"]:st.caption(f"Kitchen timer · {minutes(o['accepted_at'],now()):.1f} min")
             b.caption("Paid" if o["paid_at"] else "Awaiting payment")
             for item in json.loads(o["items"]):
                 st.write(f"{item['qty']} × {item['name']}")
@@ -456,31 +485,34 @@ def staff_orders():
             st.caption(f"{money(o['total_cents'])} · Submitted {local_time(o['submitted_at'])}")
             if not o["paid_at"] and o["status"]=="Submitted":
                 st.caption("Confirm only after verifying payment at the counter.")
-                if st.button("Confirm counter payment",key="pay_"+oid,type="primary",use_container_width=True):
+                if st.button("Confirm counter payment",key="pay_"+oid,type="primary",width="stretch"):
                     try: db.confirm_payment(oid)
                     except ValueError as exc: st.error(str(exc));return
                     st.rerun()
             options=NEXT_STATE[o["status"]]
             b1,b2,b3=st.columns([2,1,2])
             advance_to=next((x for x in options if x!="Cancelled"),None)
-            if advance_to and b1.button(("Collected" if o["service_type"]=="Takeaway" and advance_to=="Served" else advance_to), key="next_"+oid,type="primary",use_container_width=True,disabled=(advance_to=="Accepted" and not o["paid_at"])):
+            if advance_to=="Ready" and len({service.station_for(i) for i in json.loads(o["items"])})>1:
+                advance_to=None
+                b1.caption("Complete both stations in Kitchen.")
+            if advance_to and b1.button(("Collected" if o["service_type"]=="Takeaway" and advance_to=="Served" else advance_to), key="next_"+oid,type="primary",width="stretch",disabled=(advance_to=="Accepted" and not o["paid_at"])):
                 try: db.advance(oid,advance_to)
                 except ValueError as exc: st.error(str(exc)); return
                 st.rerun()
             if "Cancelled" in options:
                 # Two-step cancellation prevents accidental cancellation.
-                if b2.button("Cancel",key="cancel_"+oid,use_container_width=True):
+                if b2.button("Cancel",key="cancel_"+oid,width="stretch"):
                     st.session_state["confirm_"+oid]=True
                 if st.session_state.get("confirm_"+oid):
                     if o["paid_at"]: b2.caption("Paid order: handle refund manually if applicable.")
-                    if b2.button("Confirm cancel",key="confirm_cancel_"+oid,use_container_width=True):
+                    if b2.button("Confirm cancel",key="confirm_cancel_"+oid,width="stretch"):
                         try: db.advance(oid,"Cancelled")
                         except ValueError as exc: st.error(str(exc)); return
                         st.session_state.pop("confirm_"+oid,None)
                         st.rerun()
             has_drink=any(i["category"] in ("Coffee","Non-coffee") for i in json.loads(o["items"]))
             if has_drink and o["accepted_at"] and not o["first_drink_at"]:
-                if b3.button("First drink served",key="drink_"+oid,use_container_width=True):
+                if b3.button("First drink served",key="drink_"+oid,width="stretch"):
                     try: db.first_drink(oid)
                     except ValueError as exc: st.error(str(exc)); return
                     st.rerun()
@@ -489,6 +521,13 @@ def staff_orders():
 @st.fragment(run_every="3s")
 def staff_tables():
     section("Manage seating","STAFF ONLY")
+    queue=db.waiting()
+    st.caption(f"{len(queue)} parties waiting · Updates every 3 seconds")
+    for i,t in enumerate(queue,1):
+        st.write(f"{i}. {t['owner'][:6].upper()} · {t['size']} guests · {minutes(t['joined'],now()):.1f} min")
+        if st.button("Remove absent party",key="dismiss"+t['owner']):
+            with db.conn(True) as con:db.execute(con,"DELETE FROM nova_queue WHERE owner=?",(t['owner'],))
+            st.rerun()
     st.caption("Change status when the party leaves or table is cleaned. Checkout converts a held table to occupied. A manual status change overrides any active customer hold.")
     tables=mapped_tables(db.tables())
     floor.draw(tables)
@@ -500,7 +539,7 @@ def staff_tables():
             if t.get("hold_until"): a.caption(f"Customer hold until {local_time(t['hold_until'])[11:16]} MYT")
             # Buttons use current persisted value, not automatic booking.
             state=b.selectbox(f"Status {t['id']}",TABLE_STATES,index=TABLE_STATES.index(t["status"]),key=f"status_{t['id']}_{t['updated_at']}",label_visibility="collapsed")
-            if c.button("Save",key=f"table_save_{t['id']}",use_container_width=True):
+            if c.button("Save",key=f"table_save_{t['id']}",width="stretch"):
                 db.set_table(t["id"],state)
                 st.rerun()
     if st.button("Refresh table statuses"): st.rerun()
@@ -517,7 +556,7 @@ def staff_menu():
             a,b,c=st.columns([3,1,1])
             a.markdown(f"**{e(m['name'])}** · {money(m['price_cents'])}")
             b.write("Available" if m["available"] else "Sold out")
-            if c.button("Mark sold out" if m["available"] else "Enable",key=f"menu_toggle_{m['id']}",use_container_width=True):
+            if c.button("Mark sold out" if m["available"] else "Enable",key=f"menu_toggle_{m['id']}",width="stretch"):
                 db.set_menu_availability(m["id"],not m["available"])
                 st.rerun()
 
@@ -527,6 +566,7 @@ def csv_bytes(rows, columns):
 def analytics():
     section("ICC monitoring & validation")
     st.caption("Actual recorded orders only. Do not treat prototype test orders as research participants.")
+    icc.view()
     orders=db.orders()
     period=st.date_input("Submission date",value=datetime.now(MYT).date())
     subset=[o for o in orders if local_time(o["submitted_at"]).startswith(str(period))]
@@ -540,7 +580,7 @@ def analytics():
     if subset:
         count=pd.Series([o["status"] for o in subset]).value_counts().reindex(ORDER_STATES,fill_value=0)
         st.bar_chart(count.rename("Orders"),color="#D7A76B")
-        st.dataframe(pd.DataFrame([{"Order":o["id"][:8].upper(),"Service":o["service_type"],"Table":o["table_id"],"Payment confirmed":local_time(o["paid_at"]),"Status":o["status"],"Submitted":local_time(o["submitted_at"]),"Accepted":local_time(o["accepted_at"]),"First drink":local_time(o["first_drink_at"]),"Total (RM)":o["total_cents"]/100} for o in subset]),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame([{"Order":o["id"][:8].upper(),"Service":o["service_type"],"Table":o["table_id"],"Payment confirmed":local_time(o["paid_at"]),"Status":o["status"],"Submitted":local_time(o["submitted_at"]),"Accepted":local_time(o["accepted_at"]),"First drink":local_time(o["first_drink_at"]),"Total (RM)":o["total_cents"]/100} for o in subset]),width="stretch",hide_index=True)
     else: st.info("No orders recorded for this date.")
     columns=["Order ID","Channel","Service type","Table","Payment confirmed (MYT)","Order started (MYT)","QR submitted (MYT)","Accepted by staff (MYT)","First drink served (MYT)","All served (MYT)","Status","Start to acceptance (min)","Submission to acceptance (min)","Acceptance to first drink (min)"]
     report=[[
@@ -603,6 +643,19 @@ def owner_view():
     st.caption(("DEMO  ·  " if DEMO else "")+snap["dates"]+"   /   Updated "+snap["stamp"])
     if not rows:st.info("No orders were submitted in this period.")
     raw(insights.dashboard(snap))
+    prev_start,prev_end=insights.period(start-timedelta(days=1),mode)
+    previous=insights.summarize(db.period_orders(prev_start,prev_end),prev_start,mode)
+    reviews=db.reviews(start,end)
+    snap['extra']=service.extra(rows,reviews,previous,snap)
+    snap['previous']=previous['dates']
+    st.subheader("Performance & feedback")
+    st.caption("Previous full period · "+previous['dates']+" · Feedback grouped by response date. Missing values appear as —.")
+    for i in range(0,9,3):
+        for col,(k,v) in zip(st.columns(3),snap['extra'][i:i+3]):col.metric(k,v,border=True)
+    with st.expander("Customer comments"):
+        for r in reviews:
+            if r['comment']:st.text(f"{local_time(r['recorded'])} · {r['rating']}/5 · {r['comment']}")
+        if not any(r['comment'] for r in reviews):st.caption("No comments received.")
     st.caption("Grouped by submission time in Malaysia. Paid sales include staff-confirmed, non-cancelled orders. Median to accept runs from submission to staff acceptance. Refunds are not tracked.")
     st.download_button("Download "+mode.lower()+" report · PDF",insights.report(snap,DEMO),
                        file_name=f"RK38_{mode}_{start}.pdf",mime="application/pdf",type="primary",on_click="ignore")
@@ -614,11 +667,12 @@ def staff_view():
     if not staff_auth(): return
     a,b=st.columns([5,1])
     a.markdown("## Staff console")
-    if b.button("Sign out",use_container_width=True):
+    if b.button("Sign out",width="stretch"):
         st.session_state.owner_allowed=False; st.session_state.staff=False; st.rerun()
-    panel=st.radio("Staff navigation",["Live orders","Tables","Menu control","Owner analytics","ICC analytics","QR studio"],horizontal=True,width="stretch",key="staff_nav",label_visibility="collapsed")
+    panel=st.radio("Staff navigation",["Live orders","Kitchen","Tables","Menu control","Owner analytics","ICC analytics","QR studio"],horizontal=True,width="stretch",key="staff_nav",label_visibility="collapsed")
     if panel!="Owner analytics": st.session_state.owner_allowed=False
     if panel=="Owner analytics": owner_view()
+    elif panel=="Kitchen": service.kitchen(db)
     elif panel=="Live orders": staff_orders()
     elif panel=="Tables": staff_tables()
     elif panel=="Menu control": staff_menu()
@@ -628,6 +682,8 @@ def staff_view():
 with st.sidebar:
     st.markdown("### NOVA QR")
     mode=st.radio("Access",["Customer","Staff console"],index=1 if st.query_params.get("view")=="staff" else 0)
+    if st.toggle("Sound alerts",key="notify6",help="Keep the relevant page open. Your browser may require audio permission."):
+        if st.button("Test sound"):st.audio(service.tone(),format="audio/wav",autoplay=True)
     st.caption("Rumah Kopi 38 · QR self-ordering pilot")
     if DEMO: st.caption("Prototype mode: estimated seating; supplied café menu")
     if not DB_URL: st.caption("Temporary SQLite demo · cloud restarts may erase orders")

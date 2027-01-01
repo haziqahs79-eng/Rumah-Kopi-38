@@ -168,7 +168,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Creamy, buttery and velvety with a soft sweet finish.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 0
     },
     {
       "id": "V2002",
@@ -179,7 +180,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Creamy, buttery and velvety with a soft sweet finish.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 0
     },
     {
       "id": "V2003",
@@ -190,7 +192,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Whipped cream, bold espresso and sweet Korean dalgona.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 1
     },
     {
       "id": "V2004",
@@ -201,7 +204,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Palm sugar notes and bold espresso.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 2
     },
     {
       "id": "V2005",
@@ -212,7 +216,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Palm sugar notes and bold espresso.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 2
     },
     {
       "id": "V2006",
@@ -223,7 +228,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Smooth chocolate with fluffy buttercream.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 3
     },
     {
       "id": "V2007",
@@ -234,7 +240,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Smooth chocolate with fluffy buttercream.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 3
     },
     {
       "id": "V2008",
@@ -245,7 +252,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Rich matcha with creamy dessert-like buttercream.",
-      "price_cents": 1600
+      "price_cents": 1600,
+      "photo": 4
     },
     {
       "id": "V2009",
@@ -256,7 +264,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Rich matcha with creamy dessert-like buttercream.",
-      "price_cents": 1600
+      "price_cents": 1600,
+      "photo": 4
     },
     {
       "id": "V2010",
@@ -267,7 +276,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Matcha latte sweetened with gula apong.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 5
     },
     {
       "id": "V2011",
@@ -278,7 +288,8 @@
       "section": "House Signatures",
       "reference_page": 1,
       "description": "Matcha latte sweetened with gula apong.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 5
     },
     {
       "id": "V2012",
@@ -289,7 +300,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Butterscotch and creamy milk with smooth butterfoam.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 6
     },
     {
       "id": "V2013",
@@ -300,7 +312,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Bright sparkling mocktail with a summer twist.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 7
     },
     {
       "id": "V2014",
@@ -311,7 +324,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Sparkling cold refresher. Ask staff about other available flavours.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 8
     },
     {
       "id": "V2015",
@@ -322,7 +336,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Sparkling cold refresher. Ask staff about other available flavours.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 8
     },
     {
       "id": "V2016",
@@ -333,7 +348,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Sparkling cold refresher. Ask staff about other available flavours.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 8
     },
     {
       "id": "V2017",
@@ -344,7 +360,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Black tea with juicy apple and floral fragrance.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 9
     },
     {
       "id": "V2018",
@@ -355,7 +372,8 @@
       "section": "Refresher",
       "reference_page": 2,
       "description": "Refreshing tea with a lemon twist.",
-      "price_cents": 800
+      "price_cents": 800,
+      "photo": 10
     },
     {
       "id": "V2019",
@@ -366,7 +384,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Bright apple flavour and a smooth coffee kick.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 11
     },
     {
       "id": "V2020",
@@ -377,7 +396,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Bright apple flavour and a smooth coffee kick.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 11
     },
     {
       "id": "V2021",
@@ -388,7 +408,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Americano infused with peach sweetness.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 12
     },
     {
       "id": "V2022",
@@ -399,7 +420,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Americano infused with peach sweetness.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 12
     },
     {
       "id": "V2023",
@@ -410,7 +432,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Sweet mango balanced with bold coffee notes.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 13
     },
     {
       "id": "V2024",
@@ -421,7 +444,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Sweet mango balanced with bold coffee notes.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 13
     },
     {
       "id": "V2025",
@@ -432,7 +456,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Yuzu citrus, bold coffee and sparkling soda.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 14
     },
     {
       "id": "V2026",
@@ -443,7 +468,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Sweet cream cloud over sparkling espresso.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 15
     },
     {
       "id": "V2027",
@@ -454,7 +480,8 @@
       "section": "The Black Bloom",
       "reference_page": 3,
       "description": "Sweet cream cloud over sparkling espresso.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 15
     },
     {
       "id": "V2028",
@@ -465,7 +492,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 700
+      "price_cents": 700,
+      "photo": 16
     },
     {
       "id": "V2029",
@@ -476,7 +504,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 700
+      "price_cents": 700,
+      "photo": 16
     },
     {
       "id": "V2030",
@@ -487,7 +516,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 17
     },
     {
       "id": "V2031",
@@ -498,7 +528,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 17
     },
     {
       "id": "V2032",
@@ -509,7 +540,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1100
+      "price_cents": 1100,
+      "photo": 18
     },
     {
       "id": "V2033",
@@ -520,7 +552,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 19
     },
     {
       "id": "V2034",
@@ -531,7 +564,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 19
     },
     {
       "id": "V2035",
@@ -542,7 +576,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 20
     },
     {
       "id": "V2036",
@@ -553,7 +588,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 20
     },
     {
       "id": "V2037",
@@ -564,7 +600,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 21
     },
     {
       "id": "V2038",
@@ -575,7 +612,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 21
     },
     {
       "id": "V2039",
@@ -586,7 +624,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 22
     },
     {
       "id": "V2040",
@@ -597,7 +636,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 22
     },
     {
       "id": "V2041",
@@ -608,7 +648,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 23
     },
     {
       "id": "V2042",
@@ -619,7 +660,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Espresso-based café favourite.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 23
     },
     {
       "id": "V2043",
@@ -630,7 +672,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2044",
@@ -641,7 +684,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2045",
@@ -652,7 +696,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2046",
@@ -663,7 +708,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2047",
@@ -674,7 +720,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2048",
@@ -685,7 +732,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2049",
@@ -696,7 +744,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2050",
@@ -707,7 +756,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2051",
@@ -718,7 +768,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2052",
@@ -729,7 +780,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2053",
@@ -740,7 +792,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2054",
@@ -751,7 +804,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2055",
@@ -762,7 +816,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2056",
@@ -773,7 +828,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2057",
@@ -784,7 +840,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2058",
@@ -795,7 +852,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2059",
@@ -806,7 +864,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2060",
@@ -817,7 +876,8 @@
       "section": "The Daily Grind",
       "reference_page": 4,
       "description": "Create your blend.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 24
     },
     {
       "id": "V2061",
@@ -828,7 +888,8 @@
       "section": "Add-ons",
       "reference_page": 4,
       "description": "Add to a drink; note which drink at checkout.",
-      "price_cents": 500
+      "price_cents": 500,
+      "photo": 25
     },
     {
       "id": "V2062",
@@ -839,7 +900,8 @@
       "section": "Add-ons",
       "reference_page": 4,
       "description": "Add to a drink; note which drink at checkout.",
-      "price_cents": 500
+      "price_cents": 500,
+      "photo": 25
     },
     {
       "id": "V2063",
@@ -850,7 +912,8 @@
       "section": "Add-ons",
       "reference_page": 4,
       "description": "Add to a drink; note which drink at checkout.",
-      "price_cents": 700
+      "price_cents": 700,
+      "photo": 26
     },
     {
       "id": "V2064",
@@ -861,7 +924,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Smooth creamy matcha blended with milk.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 27
     },
     {
       "id": "V2065",
@@ -872,7 +936,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Smooth creamy matcha blended with milk.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 27
     },
     {
       "id": "V2066",
@@ -883,7 +948,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Matcha latte with sweet berry twist.",
-      "price_cents": 1700
+      "price_cents": 1700,
+      "photo": 28
     },
     {
       "id": "V2067",
@@ -894,7 +960,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Matcha with Fuji apple and peach.",
-      "price_cents": 1800
+      "price_cents": 1800,
+      "photo": 29
     },
     {
       "id": "V2068",
@@ -905,7 +972,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Velvety matcha with rich chocolate layer.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 30
     },
     {
       "id": "V2069",
@@ -916,7 +984,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Berry-floral buttercream and velvety matcha.",
-      "price_cents": 1900
+      "price_cents": 1900,
+      "photo": 31
     },
     {
       "id": "V2070",
@@ -927,7 +996,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Bold espresso over creamy matcha latte.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 32
     },
     {
       "id": "V2071",
@@ -938,7 +1008,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Bold espresso over creamy matcha latte.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 32
     },
     {
       "id": "V2072",
@@ -949,7 +1020,8 @@
       "section": "Matcha Diaries",
       "reference_page": 5,
       "description": "Refreshing matcha frappe with soft sweetness.",
-      "price_cents": 1600
+      "price_cents": 1600,
+      "photo": 33
     },
     {
       "id": "V2073",
@@ -960,7 +1032,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Classic cocoa with a silky creamy texture.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 34
     },
     {
       "id": "V2074",
@@ -971,7 +1044,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Classic cocoa with a silky creamy texture.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 34
     },
     {
       "id": "V2075",
@@ -982,7 +1056,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Rich chocolate and luscious cherry.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 35
     },
     {
       "id": "V2076",
@@ -993,7 +1068,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Rich chocolate and luscious cherry.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 35
     },
     {
       "id": "V2077",
@@ -1004,7 +1080,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Silky chocolate and refreshing mint.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 36
     },
     {
       "id": "V2078",
@@ -1015,7 +1092,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Silky chocolate and refreshing mint.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 36
     },
     {
       "id": "V2079",
@@ -1026,7 +1104,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Thick, blended chocolate treat.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 37
     },
     {
       "id": "V2080",
@@ -1037,7 +1116,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Cocoa frappe with Blackforest flavours.",
-      "price_cents": 1900
+      "price_cents": 1900,
+      "photo": 38
     },
     {
       "id": "V2081",
@@ -1048,7 +1128,8 @@
       "section": "Cocoa Collection",
       "reference_page": 6,
       "description": "Chocolate blended with refreshing mint.",
-      "price_cents": 1700
+      "price_cents": 1700,
+      "photo": 39
     },
     {
       "id": "V2082",
@@ -1059,7 +1140,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 600
+      "price_cents": 600,
+      "photo": 40
     },
     {
       "id": "V2083",
@@ -1070,7 +1152,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 800
+      "price_cents": 800,
+      "photo": 40
     },
     {
       "id": "V2084",
@@ -1081,7 +1164,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 800
+      "price_cents": 800,
+      "photo": 40
     },
     {
       "id": "V2085",
@@ -1092,7 +1176,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 40
     },
     {
       "id": "V2086",
@@ -1103,7 +1188,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 900
+      "price_cents": 900,
+      "photo": 40
     },
     {
       "id": "V2087",
@@ -1114,7 +1200,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 40
     },
     {
       "id": "V2088",
@@ -1125,7 +1212,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 40
     },
     {
       "id": "V2089",
@@ -1136,7 +1224,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 40
     },
     {
       "id": "V2090",
@@ -1147,7 +1236,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Buttery croissant pressed into a crisp golden waffle.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 40
     },
     {
       "id": "V2091",
@@ -1158,7 +1248,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Creamy dessert with a tropical mango twist.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 41
     },
     {
       "id": "V2092",
@@ -1169,7 +1260,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "2 pieces with clotted cream and strawberry jam.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 42
     },
     {
       "id": "V2093",
@@ -1180,7 +1272,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Cream-filled pastry.",
-      "price_cents": 550
+      "price_cents": 550,
+      "photo": 43
     },
     {
       "id": "V2094",
@@ -1191,7 +1284,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Classic pastry.",
-      "price_cents": 700
+      "price_cents": 700,
+      "photo": 44
     },
     {
       "id": "V2095",
@@ -1202,7 +1296,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Sweet bread pudding.",
-      "price_cents": 1000
+      "price_cents": 1000,
+      "photo": 45
     },
     {
       "id": "V2096",
@@ -1213,7 +1308,8 @@
       "section": "Sugar & Crumbs",
       "reference_page": 7,
       "description": "Chocolate biscuit cake.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 46
     },
     {
       "id": "V2097",
@@ -1224,7 +1320,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 1400
+      "price_cents": 1400,
+      "photo": 47
     },
     {
       "id": "V2098",
@@ -1235,7 +1332,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 2000
+      "price_cents": 2000,
+      "photo": 47
     },
     {
       "id": "V2099",
@@ -1246,7 +1344,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 1900
+      "price_cents": 1900,
+      "photo": 47
     },
     {
       "id": "V2100",
@@ -1257,7 +1356,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 1900
+      "price_cents": 1900,
+      "photo": 47
     },
     {
       "id": "V2101",
@@ -1268,7 +1368,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 1900
+      "price_cents": 1900,
+      "photo": 47
     },
     {
       "id": "V2102",
@@ -1279,7 +1380,8 @@
       "section": "Sebastian Cheesecake",
       "reference_page": 8,
       "description": "Choose your topping.",
-      "price_cents": 1700
+      "price_cents": 1700,
+      "photo": 47
     },
     {
       "id": "V2103",
@@ -1290,7 +1392,8 @@
       "section": "Tiramisu Series",
       "reference_page": 8,
       "description": "Sweet dessert from the tiramisu series.",
-      "price_cents": 1800
+      "price_cents": 1800,
+      "photo": 48
     },
     {
       "id": "V2104",
@@ -1301,7 +1404,8 @@
       "section": "Tiramisu Series",
       "reference_page": 8,
       "description": "Sweet dessert from the tiramisu series.",
-      "price_cents": 1800
+      "price_cents": 1800,
+      "photo": 49
     },
     {
       "id": "V2105",
@@ -1312,7 +1416,8 @@
       "section": "Tiramisu Series",
       "reference_page": 8,
       "description": "Sweet dessert from the tiramisu series.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 50
     },
     {
       "id": "V2106",
@@ -1323,7 +1428,8 @@
       "section": "Tiramisu Series",
       "reference_page": 8,
       "description": "Sweet dessert from the tiramisu series.",
-      "price_cents": 1550
+      "price_cents": 1550,
+      "photo": 51
     },
     {
       "id": "V2107",
@@ -1334,7 +1440,8 @@
       "section": "Pasta Menu",
       "reference_page": 9,
       "description": "Kids' favourite. Tomato sauce with minced beef, herbs and spices.",
-      "price_cents": 1590
+      "price_cents": 1590,
+      "photo": 52
     },
     {
       "id": "V2108",
@@ -1345,7 +1452,8 @@
       "section": "Pasta Menu",
       "reference_page": 9,
       "description": "Kids' favourite. Creamy fettuccine with rich cheesy sauce.",
-      "price_cents": 1890
+      "price_cents": 1890,
+      "photo": 53
     },
     {
       "id": "V2109",
@@ -1356,7 +1464,8 @@
       "section": "Pasta Menu",
       "reference_page": 9,
       "description": "Creamy rose sauce with a Korean-inspired tteokbokki kick.",
-      "price_cents": 1590
+      "price_cents": 1590,
+      "photo": 54
     },
     {
       "id": "V2110",
@@ -1367,7 +1476,8 @@
       "section": "Pasta Menu",
       "reference_page": 9,
       "description": "Creamy tom yum spaghetti with tangy, spicy and savoury flavours.",
-      "price_cents": 1590
+      "price_cents": 1590,
+      "photo": 55
     },
     {
       "id": "V2111",
@@ -1378,7 +1488,8 @@
       "section": "Pasta Menu",
       "reference_page": 10,
       "description": "Beef bolognese sauce with ghost pepper heat.",
-      "price_cents": 1890
+      "price_cents": 1890,
+      "photo": 56
     },
     {
       "id": "V2112",
@@ -1389,7 +1500,8 @@
       "section": "Pasta Menu",
       "reference_page": 10,
       "description": "Spaghetti with rich creamy tom yum paste.",
-      "price_cents": 1890
+      "price_cents": 1890,
+      "photo": 57
     },
     {
       "id": "V2113",
@@ -1400,7 +1512,8 @@
       "section": "Pasta Menu",
       "reference_page": 10,
       "description": "Creamy, rosy and delicate pasta.",
-      "price_cents": 1890
+      "price_cents": 1890,
+      "photo": 58
     },
     {
       "id": "V2114",
@@ -1412,7 +1525,8 @@
       "reference_page": 11,
       "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "20 min"
+      "prep": "20 min",
+      "photo": 59
     },
     {
       "id": "V2115",
@@ -1424,7 +1538,8 @@
       "reference_page": 11,
       "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "20 min"
+      "prep": "20 min",
+      "photo": 59
     },
     {
       "id": "V2116",
@@ -1436,7 +1551,8 @@
       "reference_page": 11,
       "description": "Grilled chicken with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "20 min"
+      "prep": "20 min",
+      "photo": 59
     },
     {
       "id": "V2117",
@@ -1448,7 +1564,8 @@
       "reference_page": 11,
       "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "15–20 min"
+      "prep": "15–20 min",
+      "photo": 60
     },
     {
       "id": "V2118",
@@ -1460,7 +1577,8 @@
       "reference_page": 11,
       "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "15–20 min"
+      "prep": "15–20 min",
+      "photo": 60
     },
     {
       "id": "V2119",
@@ -1472,7 +1590,8 @@
       "reference_page": 11,
       "description": "Grilled meatballs with homemade mashed potato and fresh vegetables.",
       "price_cents": 2090,
-      "prep": "15–20 min"
+      "prep": "15–20 min",
+      "photo": 60
     },
     {
       "id": "V2120",
@@ -1483,7 +1602,8 @@
       "section": "Light Bites",
       "reference_page": 12,
       "description": "Sausage in a bun.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 61
     },
     {
       "id": "V2121",
@@ -1494,7 +1614,8 @@
       "section": "Light Bites",
       "reference_page": 12,
       "description": "Nachos with chilli beef.",
-      "price_cents": 1200
+      "price_cents": 1200,
+      "photo": 62
     },
     {
       "id": "V2122",
@@ -1505,7 +1626,8 @@
       "section": "Light Bites",
       "reference_page": 12,
       "description": "Mushroom soup served with garlic toast.",
-      "price_cents": 850
+      "price_cents": 850,
+      "photo": 63
     },
     {
       "id": "V2123",
@@ -1516,7 +1638,8 @@
       "section": "Light Bites",
       "reference_page": 12,
       "description": "Toast with butter and kaya.",
-      "price_cents": 450
+      "price_cents": 450,
+      "photo": 64
     },
     {
       "id": "V2124",
@@ -1527,7 +1650,8 @@
       "section": "Light Bites",
       "reference_page": 12,
       "description": "Toast with butter and kaya.",
-      "price_cents": 450
+      "price_cents": 450,
+      "photo": 64
     },
     {
       "id": "V2125",
@@ -1538,7 +1662,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Rich chocolate cake; the earlier Matilda name is crossed out on the menu.",
-      "price_cents": 1350
+      "price_cents": 1350,
+      "photo": 65
     },
     {
       "id": "V2126",
@@ -1549,7 +1674,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Creamy cheesecake with a light chocolate finish.",
-      "price_cents": 1600
+      "price_cents": 1600,
+      "photo": 66
     },
     {
       "id": "V2127",
@@ -1560,7 +1686,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Rich chocolate cake with fudgy ganache.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 67
     },
     {
       "id": "V2128",
@@ -1571,7 +1698,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Moist walnut carrot cake with creamy finish.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 68
     },
     {
       "id": "V2129",
@@ -1582,7 +1710,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Red velvet layers with cream cheese frosting.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 69
     },
     {
       "id": "V2130",
@@ -1593,7 +1722,8 @@
       "section": "Sweet Slices",
       "reference_page": 13,
       "description": "Banana cake with buttery toffee sweetness.",
-      "price_cents": 1500
+      "price_cents": 1500,
+      "photo": 70
     },
     {
       "id": "V2131",
@@ -1604,7 +1734,8 @@
       "section": "Menu Baru",
       "reference_page": 15,
       "description": "Laksa Johor asli dengan kuah pekat kaya rempah, ulam segar dan sambal belacan.",
-      "price_cents": 1300
+      "price_cents": 1300,
+      "photo": 71
     },
     {
       "id": "V2132",
@@ -1615,7 +1746,8 @@
       "section": "Menu Baru",
       "reference_page": 15,
       "description": "Choose set or kacang pool only.",
-      "price_cents": 950
+      "price_cents": 950,
+      "photo": 72
     },
     {
       "id": "V2133",
@@ -1626,7 +1758,8 @@
       "section": "Menu Baru",
       "reference_page": 15,
       "description": "Choose set or kacang pool only.",
-      "price_cents": 1150
+      "price_cents": 1150,
+      "photo": 72
     },
     {
       "id": "V2134",
@@ -1637,7 +1770,8 @@
       "section": "Menu Baru",
       "reference_page": 15,
       "description": "Roti tambahan, 3 pieces.",
-      "price_cents": 300
+      "price_cents": 300,
+      "photo": 73
     }
   ],
   "menu_source_date": "2026-12-30",

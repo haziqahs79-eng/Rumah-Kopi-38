@@ -137,5 +137,21 @@ def report(s,demo):
             if v:box(x+14,y+6,(w-28)*pct,5,[teal,blue,gold][i],2)
     txt(25,619,'Based on order submission time in Malaysia. Paid sales exclude cancelled orders. Average paid order = paid sales / confirmed, non-cancelled orders.',10,gray)
     txt(25,638,'Median to accept measures submission to staff acceptance for timed, non-cancelled orders. Counter payments are confirmed manually. Refunds are not tracked.',10,gray)
-    c.showPage();c.save()
+    c.showPage()
+    if s.get('extra'):
+        box(0,0,960,660,'#eef2f6',0);box(0,0,960,90,ink,0)
+        txt(26,30,'RUMAH KOPI 38    /    '+('DEMO    /    ' if demo else '')+'PERFORMANCE & FEEDBACK',12,'#f5c48a',True)
+        txt(26,66,s['dates'],24,'#ffffff',True)
+        txt(930,60,'Previous period   '+s['previous'],12,'#ffffff',False,'right')
+        for idx,(label,value) in enumerate(s['extra']):
+            x=24+308*(idx%3);y=119+116*(idx//3)
+            box(x,y,296,103);txt(x+17,y+30,label,12,gray,True)
+            txt(x+17,y+76,value,27,[gold,blue,teal][idx//3],True,limit=260)
+        txt(26,495,'Paid sales by '+('hour' if s['mode']=='Day' else 'day')+'   /   RM',14,ink,True)
+        for idx,(label,val) in enumerate(zip(s['labels'],s['sales'])):
+            x=26+115*(idx%8);y=525+23*(idx//8)
+            txt(x,y,label,10,gray);txt(x+99,y,f'{val/100:,.2f}',10,teal,True,'right',64)
+        txt(26,633,'Feedback uses response dates. Sales use submission dates. The previous period is complete even when the current period is in progress. A dash means insufficient data.',10,gray)
+        c.showPage()
+    c.save()
     return buf.getvalue()

@@ -73,6 +73,7 @@ class Store:
         return [dict(r) for r in self.execute(db, sql, args).fetchall()]
 
     def init(self, config):
+        self.hold_minutes=int(config.get("hold_minutes",10))
         self.active_menu_ids = {m["id"] for m in config["menu"]}
         with self.conn(True) as db:
             for sql in [
@@ -92,6 +93,9 @@ class Store:
                     preparing_at TEXT, ready_at TEXT, served_at TEXT, cancelled_at TEXT,
                     first_drink_at TEXT, updated_at TEXT NOT NULL,
                     service_type TEXT NOT NULL, payment_method TEXT NOT NULL, paid_at TEXT)""",
+                "CREATE TABLE IF NOT EXISTS nova_queue(owner TEXT PRIMARY KEY,size INTEGER NOT NULL,joined TEXT NOT NULL,expires TEXT NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS nova_feedback(order_id TEXT PRIMARY KEY REFERENCES orders(id),rating INTEGER,ease INTEGER,speed INTEGER,comment TEXT,recorded TEXT)",
+                "CREATE TABLE IF NOT EXISTS nova_stations(order_id TEXT REFERENCES orders(id),station TEXT,completed TEXT,PRIMARY KEY(order_id,station))",
                 "CREATE INDEX IF NOT EXISTS orders_time_idx ON orders(submitted_at)",
                 "CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status, submitted_at)",
                 "CREATE UNIQUE INDEX IF NOT EXISTS table_hold_owner_idx ON cafe_tables(hold_owner) WHERE hold_owner IS NOT NULL"
@@ -114,6 +118,7 @@ class Store:
     def tables(self):
         with self.conn(True) as db:
             self._expire_holds(db)
+            self.allocate(db)
             return self.rows(db, "SELECT * FROM cafe_tables ORDER BY id")
 
     def book(self, table_id, owner, party_size=1, hold_minutes=10):
@@ -122,6 +127,8 @@ class Store:
         if type(party_size) is not int or party_size<1 or not 1<=hold_minutes<=30: raise ValueError("Invalid booking size or duration.")
         with self.conn(True) as db:
             self._expire_holds(db)
+            self.allocate(db)
+            if self.rows(db,"SELECT owner FROM nova_queue WHERE owner=?",(owner,)):raise ValueError("Leave the queue to select another table.")
             # Rollback also preserves any old hold if the requested table is unavailable.
             self.execute(db,"UPDATE cafe_tables SET status='Available', hold_owner=NULL,hold_until=NULL,updated_at=? WHERE hold_owner=? AND id<>?",(now(),owner,table_id))
             ts=now()
@@ -132,6 +139,7 @@ class Store:
 
     def release(self, owner):
         with self.conn(True) as db:
+            self.execute(db,"DELETE FROM nova_queue WHERE owner=?",(owner,))
             self.execute(db,"UPDATE cafe_tables SET status='Available',hold_owner=NULL,hold_until=NULL,updated_at=? WHERE status='Reserved' AND hold_owner=?",(now(),owner))
 
 
@@ -207,7 +215,7 @@ class Store:
     def period_orders(self,start,end):
         bounds=tuple(datetime(d.year,d.month,d.day,tzinfo=MYT).astimezone(timezone.utc).isoformat(timespec="seconds") for d in (start,end))
         with self.conn() as db:
-            return self.rows(db,"SELECT items,status,submitted_at,paid_at,accepted_at,total_cents,service_type FROM orders WHERE submitted_at>=? AND submitted_at<?",bounds)
+            return self.rows(db,"SELECT items,status,submitted_at,paid_at,accepted_at,ready_at,preparing_at,total_cents,service_type FROM orders WHERE submitted_at>=? AND submitted_at<?",bounds)
 
     def orders(self, active_only=False):
         with self.conn() as db:
@@ -223,6 +231,8 @@ class Store:
             if state == order["status"]: return
             if state not in NEXT_STATE[order["status"]]:
                 raise ValueError("Order status changed. Refresh and choose a valid action.")
+            if state=="Ready" and len({station_for(i) for i in json.loads(order["items"])})>1:
+                raise ValueError("Complete both stations in Kitchen.")
             if state=="Accepted" and not order["paid_at"]:
                 raise ValueError("Confirm counter payment before accepting the order.")
             ts=now()
@@ -242,3 +252,61 @@ class Store:
                 raise ValueError("No beverage in this order.")
             ts=now()
             self.execute(db,"UPDATE orders SET first_drink_at=?, updated_at=? WHERE id=?",(ts,ts,order_id))
+
+    def waiting(self):
+        with self.conn() as db:
+            return self.rows(db,"SELECT * FROM nova_queue WHERE expires>? ORDER BY joined,owner",(now(),))
+
+    def join(self,owner,size):
+        uuid.UUID(owner)
+        if size not in range(1,7):raise ValueError('Choose 1 to 6 guests.')
+        with self.conn(True) as db:
+            self._expire_holds(db)
+            if self.rows(db,'SELECT id FROM cafe_tables WHERE hold_owner=?',(owner,)):return
+            stamp=datetime.now(timezone.utc)
+            self.execute(db,'INSERT INTO nova_queue VALUES(?,?,?,?) ON CONFLICT(owner) DO NOTHING',
+                      (owner,size,stamp.isoformat(),(stamp+timedelta(hours=1)).isoformat(timespec='seconds')))
+            self.allocate(db)
+
+    def allocate(self,db):
+        self.execute(db,"DELETE FROM nova_queue WHERE expires<=?",(now(),))
+        queue=self.rows(db,"SELECT * FROM nova_queue ORDER BY joined,owner"+(" FOR UPDATE" if self.pg else ""))
+        if not queue:return
+        free=self.rows(db,"SELECT id,capacity FROM cafe_tables WHERE status='Available' ORDER BY capacity,id"+(" FOR UPDATE" if self.pg else ""))
+        for party in queue:
+            t=next((t for t in free if t['capacity']>=party['size']),None)
+            if not t:continue
+            free.remove(t)
+            expires=(datetime.now(timezone.utc)+timedelta(minutes=self.hold_minutes)).isoformat(timespec='seconds')
+            self.execute(db,"UPDATE cafe_tables SET status='Reserved',hold_owner=?,hold_until=?,updated_at=? WHERE id=? AND status='Available'",(party['owner'],expires,now(),t['id']))
+            self.execute(db,'DELETE FROM nova_queue WHERE owner=?',(party['owner'],))
+
+    def rate(self,oid,rating,ease,speed,comment):
+        if any(n not in range(1,6) for n in [rating,ease,speed]):raise ValueError('Select all ratings.')
+        with self.conn(True) as db:
+            if not self.rows(db,"SELECT id FROM orders WHERE id=? AND status='Served'",(oid,)):raise ValueError('Complete the order first.')
+            self.execute(db,'INSERT INTO nova_feedback VALUES(?,?,?,?,?,?) ON CONFLICT(order_id) DO NOTHING',(oid,rating,ease,speed,comment.strip()[:240],now()))
+
+    def reviews(self,start,end):
+        bounds=tuple(datetime(d.year,d.month,d.day,tzinfo=MYT).astimezone(timezone.utc).isoformat(timespec='seconds') for d in (start,end))
+        with self.conn() as db:
+            return self.rows(db,"SELECT * FROM nova_feedback WHERE recorded>=? AND recorded<? ORDER BY recorded DESC",bounds)
+
+    def finish_station(self,oid,station):
+        with self.conn(True) as db:
+            row=self.rows(db,"SELECT * FROM orders WHERE id=?"+(" FOR UPDATE" if self.pg else ""),(oid,))[0]
+            if row['status'] not in ('Preparing','Accepted'):return
+            required={station_for(i) for i in json.loads(row['items'])}
+            if station not in required:return
+            self.execute(db,'INSERT INTO nova_stations VALUES(?,?,?) ON CONFLICT(order_id,station) DO NOTHING',(oid,station,now()))
+            done={x['station'] for x in self.rows(db,'SELECT station FROM nova_stations WHERE order_id=?',(oid,))}
+            stamp=now()
+            ready=required<=done
+            self.execute(db,'UPDATE orders SET preparing_at=COALESCE(preparing_at,?),status=?,ready_at=?,updated_at=? WHERE id=?',(stamp,'Ready' if ready else 'Preparing',stamp if ready else None,stamp,oid))
+
+    def finished(self):
+        with self.conn() as db:
+            return {(r['order_id'],r['station']) for r in self.rows(db,"SELECT s.order_id,s.station FROM nova_stations s JOIN orders o ON s.order_id=o.id WHERE o.status IN ('Accepted','Preparing')")}
+
+def station_for(item):
+    return 'Drinks' if item['category'] in ('Coffee','Non-coffee','Add-on') else 'Food'
