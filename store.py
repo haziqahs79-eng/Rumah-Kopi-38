@@ -1,6 +1,6 @@
 """Database contract for NOVA QR café. SQLite locally or PostgreSQL for durable cloud use."""
 from __future__ import annotations
-import json, sqlite3, uuid
+import json, sqlite3, uuid, time, threading
 from contextlib import contextmanager
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -34,21 +34,52 @@ class Store:
         self.path = str(path)
         self.database_url = database_url or ""
         self.pg = bool(self.database_url)
+        self._reads={}
+        self._guard=threading.RLock()
+        self._revision=0
+        self._locks={key:threading.Lock() for key in ('seats','menu','staff','kitchen')}
         if self.pg:
             from psycopg.rows import dict_row
             from psycopg_pool import ConnectionPool
             self.pool = ConnectionPool(
                 self.database_url, min_size=0, max_size=4, timeout=12,
                 max_idle=60, check=ConnectionPool.check_connection,
-                kwargs={"row_factory": dict_row, "connect_timeout": 8, "prepare_threshold": None},
+                kwargs={"autocommit": True, "row_factory": dict_row, "connect_timeout": 8, "prepare_threshold": None},
                 open=True)
 
 
+    def _recent(self,key,load,ttl=.45):
+        # Share only identical server-side reads across simultaneous viewers.
+        # Writes always recheck authoritative rows inside a transaction.
+        if not self.pg:return load()
+        with self._locks[key]:
+            with self._guard:
+                rev=self._revision
+                old=self._reads.get(key)
+                if old and time.monotonic()<old[0]:return old[1]
+            value=load()
+            with self._guard:
+                if rev==self._revision:self._reads[key]=(time.monotonic()+ttl,value)
+            return value
+
     @contextmanager
-    def conn(self, write=False):
+    def conn(self,write=False):
+        with self._connection(write) as db:
+            yield db
+        if write:
+            with self._guard:
+                self._revision+=1
+                self._reads.clear()
+
+    @contextmanager
+    def _connection(self, write=False):
         if self.pg:
             with self.pool.connection() as db:
-                yield db
+                if write:
+                    with db.transaction():
+                        yield db
+                else:
+                    yield db
             return
         else:
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
@@ -96,30 +127,93 @@ class Store:
                 "CREATE TABLE IF NOT EXISTS nova_queue(owner TEXT PRIMARY KEY,size INTEGER NOT NULL,joined TEXT NOT NULL,expires TEXT NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS nova_feedback(order_id TEXT PRIMARY KEY REFERENCES orders(id),rating INTEGER,ease INTEGER,speed INTEGER,comment TEXT,recorded TEXT)",
                 "CREATE TABLE IF NOT EXISTS nova_stations(order_id TEXT REFERENCES orders(id),station TEXT,completed TEXT,PRIMARY KEY(order_id,station))",
+                "CREATE INDEX IF NOT EXISTS orders_live_idx ON orders(submitted_at,id) WHERE status NOT IN ('Served','Cancelled')",
                 "CREATE INDEX IF NOT EXISTS orders_time_idx ON orders(submitted_at)",
                 "CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status, submitted_at)",
                 "CREATE UNIQUE INDEX IF NOT EXISTS table_hold_owner_idx ON cafe_tables(hold_owner) WHERE hold_owner IS NOT NULL"
             ]: self.execute(db, sql)
-            # Sync approved JSON configuration without resetting staff-managed status.
-            for t in config["tables"]:
-                self.execute(db, """INSERT INTO cafe_tables(id,label,capacity,zone,status,updated_at) VALUES(?,?,?,?,?,?)
-                    ON CONFLICT(id) DO UPDATE SET label=excluded.label, capacity=excluded.capacity, zone=excluded.zone""",
-                    (t["id"],t["label"],t["capacity"],t["zone"],"Available",now()))
-            for m in config["menu"]:
-                self.execute(db, """INSERT INTO menu VALUES(?,?,?,?,?,1)
-                    ON CONFLICT(id) DO UPDATE SET name=excluded.name, category=excluded.category,
-                    description=excluded.description, price_cents=excluded.price_cents""",
-                    (m["id"],m["name"],m["category"],m["description"],m["price_cents"]))
+            # One multi-row upsert per catalog. Preserve live state and skip unchanged rows.
+            def upsert(prefix,rows,columns,table):
+                groups=','.join('('+','.join('?' for _ in r)+')' for r in rows)
+                if not groups:return
+                changes=','.join(f'{k}=excluded.{k}' for k in columns)
+                diff=' OR '.join(f'{table}.{k}<>excluded.{k}' for k in columns)
+                self.execute(db,f"{prefix} VALUES {groups} ON CONFLICT(id) DO UPDATE SET {changes} WHERE {diff}",
+                             tuple(v for row in rows for v in row))
+            upsert('INSERT INTO cafe_tables(id,label,capacity,zone,status,updated_at)',
+                [(t['id'],t['label'],t['capacity'],t['zone'],'Available',now()) for t in config['tables']],
+                ('label','capacity','zone'),'cafe_tables')
+            upsert('INSERT INTO menu(id,name,category,description,price_cents,available)',
+                [(m['id'],m['name'],m['category'],m['description'],m['price_cents'],1) for m in config['menu']],
+                ('name','category','description','price_cents'),'menu')
 
     def _expire_holds(self, db):
         ts=now()
         self.execute(db,"UPDATE cafe_tables SET status='Available', hold_owner=NULL, hold_until=NULL, updated_at=? WHERE status='Reserved' AND hold_owner IS NOT NULL AND hold_until<=?",(ts,ts))
 
+    def _snapshot(self,db):
+        # One statement also keeps waitlist and occupancy consistent.
+        data=self.rows(db,"""SELECT id,label,capacity,zone,status,updated_at,hold_owner,hold_until FROM cafe_tables
+                 UNION ALL SELECT owner,NULL,size,NULL,NULL,joined,NULL,expires FROM nova_queue""")
+        tables=sorted((r for r in data if r['status'] is not None),key=lambda r:r['id'])
+        queue=sorted((dict(owner=r['id'],size=r['capacity'],joined=r['updated_at'],expires=r['hold_until'])
+                      for r in data if r['status'] is None),key=lambda r:(r['joined'],r['owner']))
+        return tables,queue
+
+    def _read_seating(self):
+        with self.conn() as db:
+            tables,queue=self._snapshot(db)
+        ts=now()
+        free=max((r['capacity'] for r in tables if r['status']=='Available'),default=0)
+        if (any(r['hold_owner'] and r['hold_until']<=ts for r in tables)
+            or any(r['expires']<=ts or r['size']<=free for r in queue)):
+            with self.conn(True) as db:
+                self._expire_holds(db)
+                self.allocate(db)
+                return self._snapshot(db)
+        return tables,queue
+
+    def seating(self):
+        return self._recent('seats',self._read_seating)
+
     def tables(self):
-        with self.conn(True) as db:
-            self._expire_holds(db)
-            self.allocate(db)
-            return self.rows(db, "SELECT * FROM cafe_tables ORDER BY id")
+        return self.seating()[0]
+
+    def order_batch(self,ids):
+        if not ids:return []
+        by_id={}
+        with self.conn() as db:
+            for i in range(0,len(ids),400):
+                chunk=ids[i:i+400]
+                marks=','.join('?' for k in chunk)
+                by_id.update((r['id'],r) for r in self.rows(db,f'SELECT * FROM orders WHERE id IN ({marks})',chunk))
+        return [by_id[k] for k in ids if k in by_id]
+
+    def staff_snapshot(self):
+        def load():
+            midnight=datetime.now(MYT).replace(hour=0,minute=0,second=0,microsecond=0)
+            bounds=tuple(d.astimezone(timezone.utc).isoformat(timespec='seconds') for d in (midnight,midnight+timedelta(days=1)))
+            with self.conn() as db:
+                rows=self.rows(db,"""WITH summary AS (
+                    SELECT count(*) AS served_count FROM orders WHERE status='Served' AND submitted_at>=? AND submitted_at<?)
+                    SELECT a.*,summary.served_count FROM summary LEFT JOIN orders a
+                    ON a.status NOT IN ('Served','Cancelled')""",bounds)
+            return [r for r in rows if r['id']],rows[0]['served_count']
+        return self._recent('staff',load)
+
+    def kitchen_snapshot(self):
+        def load():
+            with self.conn() as db:
+                rows=self.rows(db,"""SELECT o.id,o.table_id,o.items,o.note,o.status,o.accepted_at,s.station
+                    FROM orders o LEFT JOIN nova_stations s ON o.id=s.order_id
+                    WHERE o.status IN ('Accepted','Preparing') ORDER BY o.submitted_at,o.id""")
+            return list({r['id']:r for r in rows}.values()),{(r['id'],r['station']) for r in rows if r['station']}
+        return self._recent('kitchen',load)
+
+    def daily_orders(self,d):
+        bounds=tuple(datetime(day.year,day.month,day.day,tzinfo=MYT).astimezone(timezone.utc).isoformat(timespec="seconds") for day in (d,d+timedelta(days=1)))
+        with self.conn() as db:
+            return self.rows(db,"SELECT * FROM orders WHERE submitted_at>=? AND submitted_at<? ORDER BY submitted_at DESC,id DESC",bounds)
 
     def book(self, table_id, owner, party_size=1, hold_minutes=10):
         try: uuid.UUID(owner)
@@ -144,6 +238,9 @@ class Store:
 
 
     def menu_items(self):
+        return self._recent('menu',self._menu,ttl=1.5)
+
+    def _menu(self):
         with self.conn() as db:
             rows = self.rows(db, "SELECT * FROM menu ORDER BY id")
             return [m for m in rows if m["id"] in self.active_menu_ids] if hasattr(self,"active_menu_ids") else rows
@@ -182,7 +279,8 @@ class Store:
                 t=ts[0]
                 if not owner or t["status"]!="Reserved" or t["hold_owner"]!=owner or not t["hold_until"] or t["hold_until"]<=now():
                     raise ValueError("Your booking is unavailable or expired. Return to Tables and book again.")
-            menu={m["id"]:m for m in self.rows(db,"SELECT * FROM menu")}
+            marks=','.join('?' for _ in cart)
+            menu={m["id"]:m for m in self.rows(db,f"SELECT * FROM menu WHERE id IN ({marks})",tuple(cart))}
             items=[]
             for item_id, qty in cart.items():
                 m=menu.get(item_id)

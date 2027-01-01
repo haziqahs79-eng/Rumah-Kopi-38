@@ -71,3 +71,31 @@ class V6(unittest.TestCase):
     def test_images(self):
         self.assertEqual({m['photo'] for m in self.cfg['menu']},set(range(74)))
         self.assertEqual(len(list((ROOT/'assets/dishes').glob('*.webp'))),7)
+    def test_batch(self):
+        q=self.db
+        ids=[str(uuid.uuid4()) for i in range(3)]
+        for oid in ids:q.submit(None,{'V2001':1},'',now(),oid,'Takeaway')
+        self.assertEqual([r['id'] for r in q.order_batch(ids[::-1])],ids[::-1])
+        self.assertEqual(q.order_batch([]),[])
+    def test_live_views(self):
+        q=self.db
+        oid=str(uuid.uuid4())
+        q.submit(None,{'V2001':1},'',now(),oid,'Takeaway')
+        self.assertEqual(len(q.staff_snapshot()[0]),1)
+        q.confirm_payment(oid);q.advance(oid,'Accepted')
+        self.assertEqual(q.kitchen_snapshot()[0][0]['id'],oid)
+        q.finish_station(oid,'Drinks');q.advance(oid,'Served')
+        self.assertEqual(q.staff_snapshot(),([],1))
+        self.assertEqual(q.kitchen_snapshot(),([],set()))
+    def test_seating_read(self):
+        q=self.db
+        sql=[]
+        original=q.execute
+        def spy(db,statement,args=()):
+            sql.append(statement.strip().split()[0])
+            return original(db,statement,args)
+        q.execute=spy
+        seats,queue=q.seating()
+        self.assertEqual(len(seats),17)
+        self.assertFalse(queue)
+        self.assertEqual(sql,['SELECT'])

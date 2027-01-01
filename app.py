@@ -3,9 +3,9 @@ import base64, html, io, json, os, secrets, uuid
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
-import pandas as pd
+
 import qrcode
-import floor, insights, service, icc
+import floor, service
 from datetime import timedelta
 import streamlit as st
 from store import Store, TABLE_STATES, ORDER_STATES, NEXT_STATE, MYT, now, local_time, minutes, money
@@ -13,9 +13,20 @@ from store import Store, TABLE_STATES, ORDER_STATES, NEXT_STATE, MYT, now, local
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "cafe.json").read_text(encoding="utf-8"))
 MENU_META = {m["id"]: m for m in CONFIG["menu"]}
-LOGO_URI = "data:image/webp;base64," + base64.b64encode((ROOT / "assets/logo.webp").read_bytes()).decode("ascii")
+
 CAFE = CONFIG["cafe_name"]
 st.set_page_config(page_title=f"{CAFE} | NOVA QR", page_icon="☕", layout="wide", initial_sidebar_state="collapsed")
+
+@st.cache_data(show_spinner=False)
+def inline_picture(name):
+    return "data:image/webp;base64,"+base64.b64encode((ROOT/"static"/name).read_bytes()).decode("ascii")
+
+def picture(name):
+    if st.get_option("server.enableStaticServing"):
+        return f"./app/static/{name}"
+    return inline_picture(name)
+
+LOGO_URI=picture("logo.webp")
 
 def setting(key, default=""):
     if key in os.environ: return os.environ[key]
@@ -51,7 +62,7 @@ except Exception:
 def e(value): return html.escape(str(value), quote=True)
 def raw(markup): st.markdown(markup, unsafe_allow_html=True)
 
-raw("<style>" + (ROOT / "assets" / "style.css").read_text() + "</style>")
+raw("<style>" + floor.CSS + (ROOT / "assets" / "style.css").read_text() + "</style>")
 raw(f"""
 <div class="brandbar">
  <div class="wordmark"><img class="official-logo" src="{LOGO_URI}" alt="Rumah Kopi 38 logo"><div>{e(CAFE.upper())}<small>NOVA · DIGITAL CAFÉ</small></div></div>
@@ -81,7 +92,7 @@ def service_label(o):
 def choose_service(service):
     st.session_state.pending_table=None
     if service=="Takeaway": st.session_state.waiting6=False
-    if st.session_state.service_type!=service:
+    if service=="Takeaway" and st.session_state.service_type=="Dine-in":
         db.release(st.session_state.booking_owner)
     st.session_state.service_type=service
     st.session_state.customer_nav="Menu" if service=="Takeaway" else "Tables"
@@ -102,12 +113,8 @@ def start_page():
 def section(title, detail=""):
     raw(f'<div class="section-title"><h2>{e(title)}</h2><small>{e(detail)}</small></div>')
 
-@st.cache_data
-def banner_bytes():
-    return base64.b64encode((ROOT / "assets/sign.webp").read_bytes()).decode()
-
 def hero():
-    raw(f"""<div class="night38"><img alt="Illuminated Rumah Kopi 38 sign at dusk" src="data:image/webp;base64,{banner_bytes()}"><div class="nightCopy">
+    raw(f"""<div class="night38"><img alt="Illuminated Rumah Kopi 38 sign at dusk" src="{picture('sign.webp')}"><div class="nightCopy">
     <div class="hero-kicker"><span class="microdot"></span> CAFÉ & EATERY · PASIR GUDANG</div>
     <h1>Good coffee.<br><i>Better moments.</i></h1>
     <p>Choose dine-in or takeaway, then explore the menu at your own pace.</p></div></div>""")
@@ -169,11 +176,12 @@ def mapped_tables(tables):
 def tick_table(tid):
     st.session_state.pending_table=None if st.session_state.get("pending_table")==tid else tid
 
-@st.fragment(run_every="3s")
+@st.fragment(run_every="2s")
 def live_tables():
-    tables=mapped_tables(db.tables())
+    seating,queue=db.seating()
+    tables=mapped_tables(seating)
     hold=my_hold(tables)
-    if service.waitlist(db,tables,hold):return
+    if service.waitlist(db,tables,hold,queue):return
     if hold:
         st.success(f"{hold['label']} held until {local_time(hold['hold_until'])[11:19]} MYT. Select another table and confirm to switch.")
         if st.button("Release my booking",key="release_booking",width="stretch"):
@@ -209,7 +217,7 @@ def live_tables():
                     go("Menu")
                 book_selected_table(choice)
         raw('<div style="height:150px"></div>')
-    st.caption("Updates every 3 seconds from bookings and staff changes. No occupancy sensors.")
+    st.caption("Updates every 2 seconds from bookings and staff changes. No occupancy sensors.")
 
 @st.fragment(run_every="1s")
 def hold_clock(tid,expiry):
@@ -218,11 +226,10 @@ def hold_clock(tid,expiry):
         current=my_hold()
         if not current or current["id"]!=tid or current["hold_until"]!=expiry:
             st.rerun()
-    raw(f'<style>{floor.CSS}</style><div class="timer38"><span>Dine-in · {e(tid)}</span><b>{seconds//60:02}:{seconds%60:02} left</b><span>{"Finish checkout soon" if seconds<=90 else "Table held"}</span></div>')
+    raw(f'<div class="timer38"><span>Dine-in · {e(tid)}</span><b>{seconds//60:02}:{seconds%60:02} left</b><span>{"Finish checkout soon" if seconds<=90 else "Table held"}</span></div>')
 
-@st.cache_data
 def sheet_data(idx):
-    return base64.b64encode((ROOT/"assets"/"dishes"/f"{idx}.webp").read_bytes()).decode()
+    return picture(str(idx)+".webp")
 
 def photo_art(index):
     sheet,k=divmod(index,12)
@@ -267,7 +274,7 @@ def menu_page():
     if products: st.caption(f"{len(products)} menu selections" + (" across all collections" if q else ""))
     st.caption("AI illustrations · Serving size, toppings and selected variants may differ. See Menu book for the original café scans.")
     sheets=sorted({g[0]["photo"]//12 for g in products[(page-1)*12:page*12]})
-    raw("<style>:root{"+"".join(f"--dish{i}:url(data:image/webp;base64,{sheet_data(i)});" for i in sheets)+"}</style>")
+    raw("<style>:root{"+"".join(f"--dish{i}:url({sheet_data(i)});" for i in sheets)+"}</style>")
     for start in range((page-1)*12,min(page*12,len(products)),3):
         columns=st.columns(3)
         for col,options in zip(columns,products[start:min(start+3,page*12)]):
@@ -310,7 +317,7 @@ def menu_book():
         for item in items:
             if item["section"]==group:byname.setdefault(item["product"],[]).append(item)
         for idx in {g[0]["photo"]//12 for g in byname.values()}:
-            raw("<style>:root{--dish"+str(idx)+":url(data:image/webp;base64,"+sheet_data(idx)+");}</style>")
+            raw("<style>:root{--dish"+str(idx)+":url("+sheet_data(idx)+");}</style>")
         tiles=[]
         for name,group_items in byname.items():
             prices="".join(f'<div class="row6"><span>{e(i["variant"] or "Original")}</span><b>{money(i["price_cents"])}</b></div>' for i in group_items)
@@ -339,11 +346,15 @@ def order_progress(o):
         f'<div class="flow-stage {"done" if i<pos else "current" if i==pos else ""}">{e(stage)}</div>'
         for i,stage in enumerate(phases))+"</div>")
 
-@st.fragment(run_every="5s")
+@st.fragment(run_every="2s")
 def customer_orders():
     if not st.session_state.my_orders: return
     section("Track your orders","AUTO-REFRESHES")
-    current=[db.get_order(k) for k in reversed(st.session_state.my_orders)]
+    complete=st.session_state.setdefault('completed_v61',{})
+    ids=st.session_state.my_orders[::-1]
+    fresh={r['id']:r for r in db.order_batch([k for k in ids if k not in complete])}
+    complete.update({k:r for k,r in fresh.items() if r['status'] in ('Served','Cancelled')})
+    current=[fresh.get(k,complete.get(k)) for k in ids]
     service.alert('ready_ids',{o['id'] for o in current if o and o['status']=='Ready'},'Your order is ready')
     for o in current:
         if o:oid=o['id']
@@ -369,11 +380,11 @@ def customer_orders():
 def cart_page():
     section("Your order")
     cart=st.session_state.cart
-    menu={m["id"]:m for m in db.menu_items()}
     if not cart:
         st.info("Your cart is empty. Add items from the menu.")
-        customer_orders()
+        if st.session_state.my_orders:customer_orders()
         return
+    menu={m["id"]:m for m in db.menu_items()}
     total=0
     requests=[]
     for mid,qty in list(cart.items()):
@@ -423,7 +434,7 @@ def cart_page():
             st.rerun()
         except ValueError as exc: st.error(str(exc))
         except Exception: st.error("Could not submit. Please retry; the order ID prevents duplicate retries.")
-    customer_orders()
+    if st.session_state.my_orders:customer_orders()
 
 def customer_view():
     if "customer_nav" not in st.session_state: st.session_state.customer_nav="Start"
@@ -457,19 +468,16 @@ def staff_auth():
     if DEMO: st.caption("Prototype access only. Use a private password before sharing the URL.")
     return False
 
-@st.fragment(run_every="4s")
+@st.fragment(run_every="2s")
 def staff_orders():
     if not st.session_state.staff: return
-    all_orders=db.orders()
-    active=[o for o in all_orders if o["status"] not in ("Served","Cancelled")]
+    active,served_today=db.staff_snapshot()
     service.alert("staff_ids",{o["id"] for o in active},"New customer order")
-    today=datetime.now(MYT).strftime("%Y-%m-%d")
-    today_orders=[o for o in all_orders if local_time(o["submitted_at"]).startswith(today)]
     a,b,c=st.columns(3)
     a.metric("Awaiting payment",sum(o["status"]=="Submitted" and not o["paid_at"] for o in active))
     b.metric("In preparation",sum(o["status"] in ("Accepted","Preparing") for o in active))
-    c.metric("Served today",sum(o["status"]=="Served" for o in today_orders))
-    raw(f'<div class="sync"><span>Orders refresh every 4 seconds</span><span>{datetime.now(MYT):%H:%M:%S} MYT</span></div>')
+    c.metric("Served today",served_today)
+    raw(f'<div class="sync"><span>Orders refresh every 2 seconds</span><span>{datetime.now(MYT):%H:%M:%S} MYT</span></div>')
     if not active: st.info("No active orders. New customer orders will appear here.")
     for o in sorted(active,key=lambda o:(o["submitted_at"],o["id"])):
         oid=o["id"]
@@ -518,18 +526,18 @@ def staff_orders():
                     st.rerun()
             elif o["first_drink_at"]: b3.caption("First drink timing saved.")
 
-@st.fragment(run_every="3s")
+@st.fragment(run_every="2s")
 def staff_tables():
     section("Manage seating","STAFF ONLY")
-    queue=db.waiting()
-    st.caption(f"{len(queue)} parties waiting · Updates every 3 seconds")
+    seating,queue=db.seating()
+    st.caption(f"{len(queue)} parties waiting · Updates every 2 seconds")
     for i,t in enumerate(queue,1):
         st.write(f"{i}. {t['owner'][:6].upper()} · {t['size']} guests · {minutes(t['joined'],now()):.1f} min")
         if st.button("Remove absent party",key="dismiss"+t['owner']):
             with db.conn(True) as con:db.execute(con,"DELETE FROM nova_queue WHERE owner=?",(t['owner'],))
             st.rerun()
     st.caption("Change status when the party leaves or table is cleaned. Checkout converts a held table to occupied. A manual status change overrides any active customer hold.")
-    tables=mapped_tables(db.tables())
+    tables=mapped_tables(seating)
     floor.draw(tables)
     for t in tables:
         with st.container(border=True):
@@ -561,15 +569,17 @@ def staff_menu():
                 st.rerun()
 
 def csv_bytes(rows, columns):
+    import pandas as pd
     return pd.DataFrame(rows,columns=columns).to_csv(index=False).encode("utf-8-sig")
 
 def analytics():
     section("ICC monitoring & validation")
     st.caption("Actual recorded orders only. Do not treat prototype test orders as research participants.")
+    import pandas as pd, icc
     icc.view()
-    orders=db.orders()
     period=st.date_input("Submission date",value=datetime.now(MYT).date())
-    subset=[o for o in orders if local_time(o["submitted_at"]).startswith(str(period))]
+    if not period:return
+    subset=db.daily_orders(period)
     accepted=[minutes(o["submitted_at"],o["accepted_at"]) for o in subset if o["accepted_at"]]
     drinks=[minutes(o["accepted_at"],o["first_drink_at"]) for o in subset if o["first_drink_at"] and o["accepted_at"]]
     md=lambda xs: f"{pd.Series(xs).median():.2f} min" if xs else "—"
@@ -637,6 +647,7 @@ def owner_view():
     d=b.date_input("Date within period",datetime.now(MYT).date(),key="owner_day")
     c.button("Refresh",key="refresh38",width="stretch")
     if not d:return
+    import insights
     start,end=insights.period(d,mode)
     rows=db.period_orders(start,end)
     snap=insights.summarize(rows,d,mode)

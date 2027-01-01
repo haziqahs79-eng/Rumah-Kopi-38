@@ -19,9 +19,8 @@ def alert(key,ids,message):
         st.toast(message)
         if st.session_state.get('notify6'):st.audio(tone(),format='audio/wav',autoplay=True)
 
-def waitlist(db,tables,hold):
+def waitlist(db,tables,hold,queue):
     owner=st.session_state.booking_owner
-    queue=db.waiting()
     mine=next(((i,t) for i,t in enumerate(queue,1) if t['owner']==owner),None)
     if hold:
         if st.session_state.pop('waiting6',False):
@@ -74,12 +73,11 @@ def feedback(db,oid):
                 st.session_state['rated'+oid]=True
                 st.rerun()
 
-@st.fragment(run_every='4s')
+@st.fragment(run_every='2s')
 def kitchen(db):
     if not st.session_state.staff:return
-    orders=[o for o in db.orders(True)[::-1] if o['status'] in ('Accepted','Preparing')]
+    orders,done=db.kitchen_snapshot()
     alert('cook_ids',{o['id'] for o in orders},'New kitchen ticket')
-    done=db.finished()
     st.caption('Accepted orders only · Complete each station to mark the whole order ready. Timers start at acceptance.')
     for col,station in zip(st.columns(2),('Food','Drinks')):
         with col:

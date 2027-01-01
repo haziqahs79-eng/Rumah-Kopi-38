@@ -1,5 +1,17 @@
-# NOVA · Rumah Kopi 38 | V6.0 Cloud
+# NOVA · Rumah Kopi 38 | V6.1 Cloud
 Streamlit self-ordering prototype for the NOVA ICC project at Rumah Kopi 38. Customers can tick a tabletop, confirm a 10-minute hold, browse 134 priced variants, and request counter payment. Takeaway skips seating. Staff manage availability, orders, QR codes and ICC exports. The café handles payment separately.
+
+## V6.1 performance update
+
+If you already run V6, upload the extracted contents to the existing repository. The runtime changes are app.py, store.py, service.py, the static folder and .streamlit/config.toml. Keep your current café data, Secrets, URL and QR links. The new partial index is created automatically on startup. If your repository contains custom code, merge the changes instead of overwriting that code.
+
+Include **static/** at the repository root. It contains nine public WebP assets. Keep credentials and private files outside this folder. Verify that the existing [server] section in .streamlit/config.toml includes enableStaticServing = true. Without this setting the app falls back to embedded images and loses some speed gains. Do not add a duplicate [server] header.
+
+Customer tracking, tables, kitchen and staff orders have 2-second refresh targets while viewed. Browser throttling, network latency, database wake-up and cloud restarts can add delay. The hold countdown ticks once per second. Analytics still refreshes on demand. Active pages continue using database compute. Close unused tabs.
+
+The app combines table and queue reads, batches catalog sync and order lookups, and avoids loading historical order details during live staff updates. PostgreSQL snapshots are shared for up to 0.45 seconds and menu reads for up to 1.5 seconds per process. Local writes invalidate shared reads. Booking and checkout still use database transactions.
+
+After deployment, open the menu and check the pictures. With two browser sessions open Tables, confirm one table in session A and verify it becomes unavailable in session B. Release it in A. For speed troubleshooting record whether the delay occurs at first load only, when adding an item, or during live updates.
 
 ## Updating the existing V5 site
 
@@ -107,7 +119,7 @@ On Windows with Python 3.11 installed, double-click RUN_NOVA.bat and visit http:
 | QR opens the wrong screen | Enter the deployed customer URL in QR studio, regenerate the PNG and scan it from a phone. |
 
 ## Verification
-The Python 3.11 suite covers 29 tests, including simultaneous taps, switching selections, expiry, stock, checkout, staff access and order tracking. A separate local PostgreSQL 16 check verified one successful hold out of four simultaneous attempts, payment confirmation, order completion and persistence after reconnection. Live cloud credentials and hosting remain to be configured.
+The Python 3.11 suite covers 32 tests, including simultaneous taps, switching selections, expiry, stock, checkout, staff access and order tracking. A separate local PostgreSQL 16 check verified one successful hold out of four simultaneous attempts, payment confirmation, order completion and persistence after reconnection. Live cloud credentials and hosting remain to be configured.
 
 [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Cloud secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
